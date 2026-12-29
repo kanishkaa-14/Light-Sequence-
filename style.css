@@ -168,11 +168,11 @@ input {
   animation: scan 8s linear infinite;
 }
 
-.sequence-strip {
+.spectrum-strip {
   position: absolute;
   top: 18px;
   right: 18px;
-  width: 290px;
+  width: 220px;
   padding: 11px 12px;
   border: 1px solid rgba(156, 166, 153, 0.68);
   border-radius: 3px;
@@ -180,48 +180,32 @@ input {
   backdrop-filter: blur(8px);
 }
 
-.sequence-strip p {
+.spectrum-strip p {
   margin: 0 0 8px;
   color: var(--muted);
   font: 500 8px "DM Mono", monospace;
   letter-spacing: 0.12em;
 }
 
-.sequence-list {
+.spectrum-list {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.sequence-list i {
-  color: #9aa49d;
-  font-style: normal;
-  font-size: 11px;
-}
-
-.sequence-step {
+.spectrum-list span {
   display: grid;
   place-items: center;
-  min-width: 58px;
+  min-width: 54px;
   height: 34px;
-  border: 1px solid var(--line);
   border-radius: 3px;
-  background: #f8f9f5;
-  color: #738078;
-  font: 500 9px "DM Mono", monospace;
+  color: #fff;
+  font: 500 8px "DM Mono", monospace;
 }
 
-.sequence-step.active {
-  border-color: #aabd82;
-  background: var(--lime);
-  color: var(--ink);
-}
-
-.sequence-step.done {
-  border-color: #84a91f;
-  background: #dff1a9;
-  color: var(--ink);
-}
+.spectrum-list .red { background: #d96d68; }
+.spectrum-list .lime { background: #91b84a; }
+.spectrum-list .blue { background: #6689aa; }
 
 @keyframes scan {
   to { transform: translateY(700%); }
@@ -330,7 +314,7 @@ input {
 .controls {
   height: 96px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(150px, 220px)) 70px 150px;
+  grid-template-columns: minmax(260px, 430px) 66px 70px 150px;
   align-items: center;
   justify-content: center;
   gap: 14px;

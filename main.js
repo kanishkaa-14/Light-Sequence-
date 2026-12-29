@@ -1,29 +1,24 @@
 const canvas = document.getElementById("lab");
 const ctx = canvas.getContext("2d");
+const prismAngleInput = document.getElementById("prismAngle");
+const prismAngleValue = document.getElementById("prismAngleValue");
 const resetButton = document.getElementById("resetButton");
 const fireButton = document.getElementById("fireButton");
 const nextButton = document.getElementById("nextButton");
 const hint = document.getElementById("hint");
 const successPanel = document.getElementById("successPanel");
-const sourceButtons = [...document.querySelectorAll(".source-button")];
-const sequenceSteps = [...document.querySelectorAll(".sequence-step")];
 
-const sources = [
-  { x: 150, y: 380, label: "L-01" },
-  { x: 150, y: 220, label: "L-02" },
-  { x: 150, y: 100, label: "L-03" }
-];
+const source = { x: 150, y: 320 };
+const prism = { x: 470, y: 320 };
 const receivers = [
-  { x: 760, y: 380, label: "R-01" },
-  { x: 760, y: 220, label: "R-02" },
-  { x: 760, y: 100, label: "R-03" }
+  { x: 790, y: 170, label: "RED", color: "#d96d68" },
+  { x: 790, y: 320, label: "GREEN", color: "#91b84a" },
+  { x: 790, y: 470, label: "BLUE", color: "#6689aa" }
 ];
-const requiredOrder = [2, 1, 3];
 
-let sequenceIndex = 0;
-let activeSource = null;
-let activeProgress = 0;
-let activeSteps = new Set();
+let prismAngle = 0;
+let beamVisible = false;
+let beamProgress = 0;
 let completed = false;
 let pulse = 0;
 
@@ -63,53 +58,86 @@ function drawBench() {
   ctx.restore();
 }
 
-function drawSource(source, index) {
+function drawEmitter() {
   ctx.save();
   ctx.translate(source.x, source.y);
   ctx.fillStyle = "#27322f";
   roundedRect(-42, -25, 82, 50, 5);
   ctx.fill();
-  ctx.fillStyle = activeSteps.has(index) ? "#b9e45b" : "#66736d";
+  ctx.fillStyle = "#66736d";
   roundedRect(-34, -17, 18, 34, 3);
   ctx.fill();
   ctx.fillStyle = "#151c1a";
   ctx.beginPath();
   ctx.arc(38, 0, 15, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = activeSteps.has(index) ? "#b9e45b" : "#87938d";
+  ctx.fillStyle = "#eaf5c8";
   ctx.beginPath();
   ctx.arc(38, 0, 7, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = "#75817b";
   ctx.font = '500 9px "DM Mono", monospace';
   ctx.textAlign = "center";
-  ctx.fillText(source.label, 0, 78);
+  ctx.fillText("WHITE / L-06", 0, 78);
+  ctx.restore();
+}
+
+function drawPrism() {
+  ctx.save();
+  ctx.translate(prism.x, prism.y);
+  ctx.rotate(prismAngle * Math.PI / 180);
+
+  ctx.shadowColor = "rgba(152, 199, 210, 0.45)";
+  ctx.shadowBlur = 18;
+  ctx.fillStyle = "rgba(205, 229, 226, 0.52)";
+  ctx.beginPath();
+  ctx.moveTo(0, -88);
+  ctx.lineTo(86, 62);
+  ctx.lineTo(-86, 62);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = "rgba(86, 112, 112, 0.76)";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(0, -88);
+  ctx.lineTo(86, 62);
+  ctx.lineTo(-86, 62);
+  ctx.closePath();
+  ctx.stroke();
+
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-68, 54);
+  ctx.lineTo(-3, -74);
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.save();
+  ctx.fillStyle = "#75817b";
+  ctx.font = '500 9px "DM Mono", monospace';
+  ctx.textAlign = "center";
+  ctx.fillText("TRIANGULAR PRISM", prism.x, prism.y + 125);
   ctx.restore();
 }
 
 function drawReceiver(receiver, index) {
-  const lit = activeSteps.has(index);
+  const lit = completed;
   ctx.save();
   ctx.translate(receiver.x, receiver.y);
   ctx.fillStyle = "#d8ded3";
   roundedRect(-40, -30, 80, 60, 5);
   ctx.fill();
-  ctx.strokeStyle = lit ? "#84a91f" : "#6f7b74";
+  ctx.strokeStyle = lit ? receiver.color : "#6f7b74";
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.arc(0, 0, 18, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.fillStyle = lit ? "#b9e45b" : "#87938d";
+  ctx.fillStyle = lit ? receiver.color : "#87938d";
   ctx.beginPath();
-  ctx.arc(0, 0, 9 + (lit ? Math.sin(pulse) * 2 : 0), 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = "#27322f";
-  ctx.beginPath();
-  ctx.moveTo(-12, -30);
-  ctx.lineTo(12, -30);
-  ctx.lineTo(19, -42);
-  ctx.lineTo(-19, -42);
-  ctx.closePath();
+  ctx.arc(0, 0, 9 + (lit ? Math.sin(pulse + index) * 2 : 0), 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = "#75817b";
   ctx.font = '500 9px "DM Mono", monospace';
@@ -118,111 +146,113 @@ function drawReceiver(receiver, index) {
   ctx.restore();
 }
 
-function drawActiveBeam() {
-  if (activeSource === null) return;
+function pointOnSegment(start, end, progress) {
+  return {
+    x: start.x + (end.x - start.x) * progress,
+    y: start.y + (end.y - start.y) * progress
+  };
+}
 
-  const source = sources[activeSource - 1];
-  const receiver = receivers[activeSource - 1];
+function drawBeamSegment(start, end, color, width = 3) {
   ctx.save();
   ctx.lineCap = "round";
-  ctx.shadowColor = "#b9e45b";
-  ctx.shadowBlur = 18;
-  ctx.strokeStyle = "rgba(224, 252, 158, 0.95)";
-  ctx.lineWidth = 3;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 16;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
   ctx.beginPath();
-  ctx.moveTo(source.x + 38, source.y);
-  ctx.lineTo(
-    source.x + 38 + (receiver.x - source.x - 38) * activeProgress,
-    source.y + (receiver.y - source.y) * activeProgress
-  );
+  ctx.moveTo(start.x, start.y);
+  ctx.lineTo(end.x, end.y);
   ctx.stroke();
   ctx.restore();
+}
+
+function drawSpectrum() {
+  if (!beamVisible) return;
+
+  const entrance = { x: prism.x - 86, y: prism.y };
+  const totalInput = entrance.x - (source.x + 38);
+  const inputProgress = Math.min(1, beamProgress * 2.6);
+  drawBeamSegment(
+    { x: source.x + 38, y: source.y },
+    pointOnSegment({ x: source.x + 38, y: source.y }, entrance, inputProgress),
+    "#edf6cf",
+    4
+  );
+
+  if (beamProgress < 0.38) return;
+
+  receivers.forEach((receiver, index) => {
+    const exit = { x: prism.x + 82, y: prism.y + (index - 1) * 5 };
+    const branchProgress = Math.max(0, Math.min(1, (beamProgress - 0.38) * 1.62));
+    drawBeamSegment(
+      exit,
+      pointOnSegment(exit, receiver, branchProgress),
+      receiver.color,
+      3
+    );
+  });
 }
 
 function render() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   drawGrid();
   drawBench();
-  sources.forEach(drawSource);
+  drawEmitter();
+  drawPrism();
   receivers.forEach(drawReceiver);
-  drawActiveBeam();
+  drawSpectrum();
 }
 
 function animate() {
   pulse += 0.08;
-  if (activeSource !== null && activeProgress < 1) {
-    activeProgress = Math.min(1, activeProgress + 0.025);
+  if (beamVisible && beamProgress < 1) {
+    beamProgress = Math.min(1, beamProgress + 0.012);
   }
   render();
   requestAnimationFrame(animate);
 }
 
-function updateSequenceIndicator() {
-  sequenceSteps.forEach((step, index) => {
-    step.classList.toggle("done", index < sequenceIndex);
-    step.classList.toggle("active", index === sequenceIndex);
-  });
-}
-
-function resetLab() {
-  sequenceIndex = 0;
-  activeSource = null;
-  activeProgress = 0;
-  activeSteps = new Set();
+function updatePrism() {
+  prismAngle = Number(prismAngleInput.value);
+  prismAngleValue.textContent = `${prismAngle > 0 ? "+" : ""}${prismAngle}°`;
+  beamVisible = false;
+  beamProgress = 0;
   completed = false;
-  sourceButtons.forEach((button) => button.classList.remove("used"));
   successPanel.classList.remove("visible");
   hint.classList.remove("hidden");
   hint.querySelector("span:last-child").textContent =
-    "Select light sources in the required receiver order.";
-  updateSequenceIndicator();
+    "Rotate the prism until all three spectra converge.";
+  render();
 }
 
-function activateSource(sourceNumber) {
+function resetLab() {
+  prismAngleInput.value = "0";
+  updatePrism();
+}
+
+function fireBeam() {
   if (completed) return;
+  beamVisible = true;
+  beamProgress = 0;
+  hint.classList.add("hidden");
 
-  activeSource = sourceNumber;
-  activeProgress = 0;
-  const expected = requiredOrder[sequenceIndex];
-
-  if (sourceNumber === expected) {
-    activeSteps.add(sourceNumber);
-    sourceButtons[sourceNumber - 1].classList.add("used");
-    sequenceIndex += 1;
-    updateSequenceIndicator();
-    hint.classList.add("hidden");
-
-    if (sequenceIndex === requiredOrder.length) {
+  const aligned = Math.abs(prismAngle) <= 2;
+  window.setTimeout(() => {
+    if (aligned) {
       completed = true;
-      window.setTimeout(() => successPanel.classList.add("visible"), 650);
+      successPanel.classList.add("visible");
+    } else {
+      hint.querySelector("span:last-child").textContent =
+        "The spectrum is refracted incorrectly. Return the prism to 0°.";
+      hint.classList.remove("hidden");
     }
-  } else {
-    activeSteps = new Set();
-    sourceButtons.forEach((button) => button.classList.remove("used"));
-    sequenceIndex = 0;
-    updateSequenceIndicator();
-    hint.querySelector("span:last-child").textContent =
-      `Sequence broken at ${sourceNumber === 1 ? "R-01" : sourceNumber === 2 ? "R-02" : "R-03"}. Start with R-02.`;
-    hint.classList.remove("hidden");
-  }
+  }, 2400);
 }
 
-sourceButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    activateSource(Number(button.dataset.source));
-  });
-});
-
+prismAngleInput.addEventListener("input", updatePrism);
 resetButton.addEventListener("click", resetLab);
-fireButton.addEventListener("click", () => {
-  if (activeSource !== null) {
-    activeProgress = 1;
-  } else {
-    hint.querySelector("span:last-child").textContent =
-      "Choose a light source to begin the sequence.";
-    hint.classList.remove("hidden");
-  }
-});
+fireButton.addEventListener("click", fireBeam);
 nextButton.addEventListener("click", () => {
   nextButton.textContent = "UNLOCKED";
   nextButton.disabled = true;
@@ -239,5 +269,4 @@ function resizeCanvas() {
 
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
-updateSequenceIndicator();
 requestAnimationFrame(animate);
