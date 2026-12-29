@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prism Lab — Level 2 Phase 15</title>
+    <title>Prism Lab — Level 2 Phase 16</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -27,53 +27,70 @@
             <button class="phase-tab" data-phase="12" type="button">12</button>
             <button class="phase-tab" data-phase="13" type="button">13</button>
             <button class="phase-tab" data-phase="14" type="button">14</button>
-            <button class="phase-tab active" data-phase="15" type="button">15</button>
+            <button class="phase-tab" data-phase="15" type="button">15</button>
+            <button class="phase-tab active" data-phase="16" type="button">16</button>
           </nav>
           <div class="level-meta">
             <span>LEVEL</span>
             <strong>02</strong>
           </div>
         </div>
-      </header>
-
-      <section class="mission">
-        <div class="mission-copy">
-          <p class="eyebrow" id="missionEyebrow">PHASE 13 / MOVING REFLECTORS</p>
-          <h2 id="missionHeading">Time the oscillating mirrors</h2>
+      </div>
+      <div class="topbar-right">
+        <nav class="phase-switcher" aria-label="Select phase">
+          <span class="switcher-label">PHASE</span>
+          <button class="phase-tab" data-phase="12" type="button">12</button>
+          <button class="phase-tab" data-phase="13" type="button">13</button>
+          <button class="phase-tab" data-phase="14" type="button">14</button>
+          <button class="phase-tab active" data-phase="15" type="button">15</button>
+        </nav>
+        <div class="level-meta">
+          <span>LEVEL</span>
+          <strong>02</strong>
         </div>
-        <p class="objective" id="missionObjective">
-          Plan mirror angles around continuously sliding tracks and fire precisely when all three reflectors cross alignment.
-        </p>
-      </section>
+      </div>
+    </header>
 
-      <section class="lab-card" aria-label="Optical laboratory">
-        <canvas id="lab" width="1000" height="620"></canvas>
-        <div class="scan-line" aria-hidden="true"></div>
-        <div id="statusOverlay"></div>
+    <section class="mission">
+      <div class="mission-copy">
+        <p class="eyebrow" id="missionEyebrow">PHASE 13 / MOVING REFLECTORS</p>
+        <h2 id="missionHeading">Time the oscillating mirrors</h2>
+      </div>
+      <p class="objective" id="missionObjective">
+        Plan mirror angles around continuously sliding tracks and fire precisely when all three reflectors cross
+        alignment.
+      </p>
+    </section>
 
-        <div class="hint" id="hint">
-          <span class="hint-icon">i</span>
-          <span id="hintText">Loading phase…</span>
+    <section class="lab-card" aria-label="Optical laboratory">
+      <canvas id="lab" width="1000" height="620"></canvas>
+      <div class="scan-line" aria-hidden="true"></div>
+      <div id="statusOverlay"></div>
+
+      <div class="hint" id="hint">
+        <span class="hint-icon">i</span>
+        <span id="hintText">Loading phase…</span>
+      </div>
+
+      <div class="success-panel" id="successPanel" aria-live="polite">
+        <div class="success-icon">✓</div>
+        <div>
+          <p>PHASE COMPLETE</p>
+          <h3 id="successTitle">Sequence locked</h3>
         </div>
+        <button class="next-button" id="nextButton" type="button">CONTINUE</button>
+      </div>
+    </section>
 
-        <div class="success-panel" id="successPanel" aria-live="polite">
-          <div class="success-icon">✓</div>
-          <div>
-            <p>PHASE COMPLETE</p>
-            <h3 id="successTitle">Sequence locked</h3>
-          </div>
-          <button class="next-button" id="nextButton" type="button">CONTINUE</button>
-        </div>
-      </section>
-
-      <section class="controls" id="controlsBar" aria-label="Optical bench controls"></section>
-    </main>
+    <section class="controls" id="controlsBar" aria-label="Optical bench controls"></section>
+  </main>
 
     <script src="utils.js"></script>
     <script src="phase12.js"></script>
     <script src="phase13.js"></script>
     <script src="phase14.js"></script>
     <script src="phase15.js"></script>
+    <script src="phase16.js"></script>
     <script src="main.js"></script>
   </body>
 </html>

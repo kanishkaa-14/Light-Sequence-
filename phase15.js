@@ -213,7 +213,7 @@ window.PrismPhases[15] = (() => {
       if (stepIndex >= REQUIRED_SEQUENCE.length) {
         completed = true;
         shell.scheduleTimer(() => {
-          shell.showSuccess("All 15 receivers unlocked", "LEVEL 2 COMPLETE");
+          shell.showSuccess("All 15 receivers unlocked", "NEXT: PHASE 16");
         }, 720);
       } else {
         const nextSw = switches[nextExpected];
@@ -487,7 +487,7 @@ window.PrismPhases[15] = (() => {
     eyebrow: "PHASE 15 / LOCKED RECEIVERS",
     heading: "Unlock all 15 receivers",
     objective: "Activate the four nearby optical switches in the exact sequence to power every bank across the 15-receiver matrix.",
-    nextPhase: null,
+    nextPhase: 16,
     mount(api) {
       shell = api;
       const seqMarkup = REQUIRED_SEQUENCE.map((swIdx, i) => {

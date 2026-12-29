@@ -1160,6 +1160,84 @@ input[type="range"]::-moz-range-thumb {
   cursor: not-allowed;
 }
 
+.obstacle-strip {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 288px;
+  padding: 9px 12px;
+  border: 1px solid rgba(156, 166, 153, 0.68);
+  border-radius: 3px;
+  background: rgba(243, 245, 239, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+.obstacle-strip p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 7px;
+  color: var(--muted);
+  font: 500 8px "DM Mono", monospace;
+  letter-spacing: 0.12em;
+}
+
+.obstacle-strip p b {
+  color: #5c6861;
+}
+
+.obstacle-strip p b.ready {
+  color: var(--lime-dark);
+}
+
+.obstacle-strip p b.blocked {
+  color: #c96833;
+}
+
+.charge-bar {
+  height: 10px;
+  border-radius: 3px;
+  background: #dce2d7;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.charge-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8fb828, #b9e45b);
+  transition: width 60ms linear;
+}
+
+.obs-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  color: var(--muted);
+  font: 500 8px "DM Mono", monospace;
+}
+
+.obs-row b.clear {
+  color: var(--lime-dark);
+}
+
+.obs-row b.blocked {
+  color: #c96833;
+}
+
+.obstacle-controls {
+  grid-template-columns: repeat(5, minmax(112px, 1fr)) 68px 134px;
+}
+
+.compact-angle {
+  grid-template-columns: 36px 1fr 44px;
+  gap: 5px;
+}
+
+.compact-angle output {
+  height: 36px;
+  font-size: 9.5px;
+}
+
 .exit-strip {
   position: absolute;
   top: 18px;
@@ -1249,7 +1327,8 @@ input[type="range"]::-moz-range-thumb {
   .combination-controls,
   .split-controls,
   .energy-controls,
-  .lock-controls {
+  .lock-controls,
+  .obstacle-controls {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -1260,7 +1339,9 @@ input[type="range"]::-moz-range-thumb {
   .energy-controls .reset-button,
   .energy-controls .fire-button,
   .lock-controls .reset-button,
-  .lock-controls .fire-button {
+  .lock-controls .fire-button,
+  .obstacle-controls .reset-button,
+  .obstacle-controls .fire-button {
     width: 100%;
   }
 
@@ -1271,7 +1352,8 @@ input[type="range"]::-moz-range-thumb {
   .split-strip,
   .timing-strip,
   .energy-strip,
-  .lock-strip {
+  .lock-strip,
+  .obstacle-strip {
     width: 244px;
     padding: 8px 10px;
   }
