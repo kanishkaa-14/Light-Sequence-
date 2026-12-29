@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prism Lab — Phase XI</title>
+    <title>Prism Lab — Level 1 Exit</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -22,51 +22,52 @@
           </div>
         </div>
         <div class="level-meta">
-          <span>PHASE</span>
-          <strong>XI</strong>
+          <span>LEVEL</span>
+          <strong>01</strong>
         </div>
       </header>
 
       <section class="mission">
         <div class="mission-copy">
-          <p class="eyebrow">PHASE 11 / MIRROR COMBINATION</p>
-          <h2>Complete the combined route</h2>
+          <p class="eyebrow">PHASE X / LABORATORY EXIT</p>
+          <h2>Unlock the laboratory</h2>
         </div>
         <p class="objective">
-          Combine the mirrors and prism, then activate every receiver in the required sequence.
+          Match the spectrum, solve the mirror route, and activate receivers in the exit sequence.
         </p>
       </section>
 
       <section class="lab-card" aria-label="Optical laboratory">
         <canvas id="lab" width="1000" height="620"></canvas>
         <div class="scan-line" aria-hidden="true"></div>
-        <div class="sequence-strip" aria-label="Receiver activation sequence">
-          <p>ACTIVATION SEQUENCE</p>
-          <div class="sequence-route">
-            <span data-order="1">R-02</span>
-            <i>→</i>
-            <span data-order="2">R-01</span>
-            <i>→</i>
+        <div class="exit-strip" aria-label="Exit requirements">
+          <p>EXIT REQUIREMENTS</p>
+          <div class="exit-sequence">
+            <span data-order="1">R-02</span><i>→</i>
+            <span data-order="2">R-01</span><i>→</i>
             <span data-order="3">R-03</span>
+          </div>
+          <div class="movement-count">
+            MIRROR MOVEMENTS <b id="moveCount">0 / 6</b>
           </div>
         </div>
 
         <div class="hint" id="hint">
           <span class="hint-icon">i</span>
-          <span>Align the combined optical array, then fire the beam.</span>
+          <span>Set the spectrum and preserve the movement limit.</span>
         </div>
 
         <div class="success-panel" id="successPanel" aria-live="polite">
           <div class="success-icon">✓</div>
           <div>
             <p>PHASE COMPLETE</p>
-            <h3>Combined mirror route established</h3>
+            <h3>Laboratory exit unlocked</h3>
           </div>
-          <button class="next-button" id="nextButton" type="button">CONTINUE</button>
+          <button class="next-button" id="nextButton" type="button">ENTER LEVEL 2</button>
         </div>
       </section>
 
-      <section class="controls combination-controls" aria-label="Mirror and prism controls">
+      <section class="controls combination-controls" aria-label="Exit controls">
         <div class="mini-angle">
           <label for="mirrorA">M-01</label>
           <input id="mirrorA" type="range" min="-90" max="90" value="0" />
@@ -76,11 +77,6 @@
           <label for="mirrorB">M-02</label>
           <input id="mirrorB" type="range" min="-90" max="90" value="0" />
           <output id="mirrorBValue" for="mirrorB">0°</output>
-        </div>
-        <div class="mini-angle">
-          <label for="mirrorC">M-03</label>
-          <input id="mirrorC" type="range" min="-90" max="90" value="0" />
-          <output id="mirrorCValue" for="mirrorC">0°</output>
         </div>
         <div class="mini-angle">
           <label for="prismAngle">PRISM</label>
