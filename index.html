@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prism Lab — Level 2 Phase 11</title>
+    <title>Prism Lab — Level 2 Phase 15</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -21,74 +21,59 @@
             <h1>PRISM LAB</h1>
           </div>
         </div>
-        <div class="level-meta">
-          <span>LEVEL</span>
-          <strong>02</strong>
+        <div class="topbar-right">
+          <nav class="phase-switcher" aria-label="Select phase">
+            <span class="switcher-label">PHASE</span>
+            <button class="phase-tab" data-phase="12" type="button">12</button>
+            <button class="phase-tab" data-phase="13" type="button">13</button>
+            <button class="phase-tab" data-phase="14" type="button">14</button>
+            <button class="phase-tab active" data-phase="15" type="button">15</button>
+          </nav>
+          <div class="level-meta">
+            <span>LEVEL</span>
+            <strong>02</strong>
+          </div>
         </div>
       </header>
 
       <section class="mission">
         <div class="mission-copy">
-          <p class="eyebrow">PHASE 11 / MULTI-DIRECTION PATHS</p>
-          <h2>Navigate the mirror maze</h2>
+          <p class="eyebrow" id="missionEyebrow">PHASE 13 / MOVING REFLECTORS</p>
+          <h2 id="missionHeading">Time the oscillating mirrors</h2>
         </div>
-        <p class="objective">
-          Align the reflection surfaces to discover the one route reaching the target receiver.
+        <p class="objective" id="missionObjective">
+          Plan mirror angles around continuously sliding tracks and fire precisely when all three reflectors cross alignment.
         </p>
       </section>
 
       <section class="lab-card" aria-label="Optical laboratory">
         <canvas id="lab" width="1000" height="620"></canvas>
         <div class="scan-line" aria-hidden="true"></div>
-        <div class="maze-strip" aria-label="Maze status">
-          <p>ROUTE STATUS</p>
-          <div class="maze-route">
-            <span id="routeA">NODE A</span><i>→</i>
-            <span id="routeB">NODE B</span><i>→</i>
-            <span id="routeC">NODE C</span>
-          </div>
-          <div class="maze-target">TARGET <b>RX-14</b></div>
-        </div>
+        <div id="statusOverlay"></div>
 
         <div class="hint" id="hint">
           <span class="hint-icon">i</span>
-          <span>Trace the maze by rotating each reflection node.</span>
+          <span id="hintText">Loading phase…</span>
         </div>
 
         <div class="success-panel" id="successPanel" aria-live="polite">
           <div class="success-icon">✓</div>
           <div>
             <p>PHASE COMPLETE</p>
-            <h3>Target receiver reached</h3>
+            <h3 id="successTitle">Sequence locked</h3>
           </div>
           <button class="next-button" id="nextButton" type="button">CONTINUE</button>
         </div>
       </section>
 
-      <section class="controls maze-controls" aria-label="Mirror maze controls">
-        <div class="mini-angle">
-          <label for="mirrorA">M-01</label>
-          <input id="mirrorA" type="range" min="-90" max="90" value="0" />
-          <output id="mirrorAValue" for="mirrorA">0°</output>
-        </div>
-        <div class="mini-angle">
-          <label for="mirrorB">M-02</label>
-          <input id="mirrorB" type="range" min="-90" max="90" value="0" />
-          <output id="mirrorBValue" for="mirrorB">0°</output>
-        </div>
-        <div class="mini-angle">
-          <label for="mirrorC">M-03</label>
-          <input id="mirrorC" type="range" min="-90" max="90" value="0" />
-          <output id="mirrorCValue" for="mirrorC">0°</output>
-        </div>
-        <button class="reset-button" id="resetButton" type="button" aria-label="Reset mirror">RESET</button>
-        <button class="fire-button" id="fireButton" type="button">
-          <span class="fire-dot"></span>
-          FIRE BEAM
-        </button>
-      </section>
+      <section class="controls" id="controlsBar" aria-label="Optical bench controls"></section>
     </main>
 
+    <script src="utils.js"></script>
+    <script src="phase12.js"></script>
+    <script src="phase13.js"></script>
+    <script src="phase14.js"></script>
+    <script src="phase15.js"></script>
     <script src="main.js"></script>
   </body>
 </html>
