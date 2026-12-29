@@ -331,7 +331,7 @@ window.PrismPhases[16] = (() => {
     eyebrow: "PHASE 16 / MOVING OBSTACLES",
     heading: "Route around moving shutters",
     objective: "Oscillating obstacles continuously interrupt the direct path. Redirect the beam via an upper or lower bypass and hold RX-16 for 0.9s.",
-    nextPhase: null,
+    nextPhase: 17,
     mount(api) {
       shell = api;
       shell.statusOverlay.innerHTML = `
@@ -401,7 +401,7 @@ window.PrismPhases[16] = (() => {
           lockCharge = Math.min(HOLD_DURATION, lockCharge + dt);
           if (lockCharge >= HOLD_DURATION) {
             completed = true;
-            shell.showSuccess(`${lastTrace.route} held clear`, "LEVEL 2 COMPLETE");
+            shell.showSuccess(`${lastTrace.route} held clear`, "NEXT: PHASE 17");
           }
         } else {
           if (lastTrace.blockedBy) lastBlockedId = lastTrace.blockedBy;
