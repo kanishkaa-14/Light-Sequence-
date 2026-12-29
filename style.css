@@ -540,6 +540,69 @@ input[type="range"]::-moz-range-thumb {
   box-shadow: 0 0 0 3px rgba(24, 33, 31, 0.09);
 }
 
+.combination-controls {
+  grid-template-columns: repeat(4, minmax(150px, 1fr)) 70px 150px;
+}
+
+.mini-angle {
+  display: grid;
+  grid-template-columns: 58px 1fr 54px;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-angle label {
+  color: var(--muted);
+  font: 500 8px "DM Mono", monospace;
+  letter-spacing: 0.08em;
+}
+
+.mini-angle output {
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #f7f8f4;
+  font: 500 10px "DM Mono", monospace;
+}
+
+.sequence-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sequence-route span {
+  min-width: 58px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #f8f9f5;
+  color: #738078;
+  font: 500 9px "DM Mono", monospace;
+}
+
+.sequence-route span.active {
+  border-color: #aabd82;
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.sequence-route span.done {
+  border-color: #84a91f;
+  background: #dff1a9;
+  color: var(--ink);
+}
+
+.sequence-route i {
+  color: #9aa49d;
+  font-style: normal;
+  font-size: 11px;
+}
+
 @media (max-width: 760px) {
   .game-shell {
     width: min(100% - 24px, 1180px);

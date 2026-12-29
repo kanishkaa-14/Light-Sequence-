@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prism Lab — Phase VIII</title>
+    <title>Prism Lab — Phase XI</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -23,56 +23,70 @@
         </div>
         <div class="level-meta">
           <span>PHASE</span>
-          <strong>08</strong>
+          <strong>XI</strong>
         </div>
       </header>
 
       <section class="mission">
         <div class="mission-copy">
-          <p class="eyebrow">PHASE 8 / ROTATING OPTICAL GATES</p>
-          <h2>Time the rotation</h2>
+          <p class="eyebrow">PHASE 11 / MIRROR COMBINATION</p>
+          <h2>Complete the combined route</h2>
         </div>
         <p class="objective">
-          Lock both rotating gates when their openings form a clear path.
+          Combine the mirrors and prism, then activate every receiver in the required sequence.
         </p>
       </section>
 
       <section class="lab-card" aria-label="Optical laboratory">
         <canvas id="lab" width="1000" height="620"></canvas>
         <div class="scan-line" aria-hidden="true"></div>
-        <div class="gate-strip" aria-label="Gate status">
-          <p>GATE ALIGNMENT</p>
-          <div class="gate-status-row">
-            <span id="gateAStatus">GATE A <b>0°</b></span>
-            <i>:</i>
-            <span id="gateBStatus">GATE B <b>0°</b></span>
+        <div class="sequence-strip" aria-label="Receiver activation sequence">
+          <p>ACTIVATION SEQUENCE</p>
+          <div class="sequence-route">
+            <span data-order="1">R-02</span>
+            <i>→</i>
+            <span data-order="2">R-01</span>
+            <i>→</i>
+            <span data-order="3">R-03</span>
           </div>
         </div>
 
         <div class="hint" id="hint">
           <span class="hint-icon">i</span>
-          <span>Lock both gates near 0° or 180°.</span>
+          <span>Align the combined optical array, then fire the beam.</span>
         </div>
 
         <div class="success-panel" id="successPanel" aria-live="polite">
           <div class="success-icon">✓</div>
           <div>
             <p>PHASE COMPLETE</p>
-            <h3>Rotating gate path established</h3>
+            <h3>Combined mirror route established</h3>
           </div>
           <button class="next-button" id="nextButton" type="button">CONTINUE</button>
         </div>
       </section>
 
-      <section class="controls" aria-label="Gate controls">
-        <button class="gate-button" id="gateAButton" type="button">
-          <span>GATE A</span>
-          <b>LOCK</b>
-        </button>
-        <button class="gate-button" id="gateBButton" type="button">
-          <span>GATE B</span>
-          <b>LOCK</b>
-        </button>
+      <section class="controls combination-controls" aria-label="Mirror and prism controls">
+        <div class="mini-angle">
+          <label for="mirrorA">M-01</label>
+          <input id="mirrorA" type="range" min="-90" max="90" value="0" />
+          <output id="mirrorAValue" for="mirrorA">0°</output>
+        </div>
+        <div class="mini-angle">
+          <label for="mirrorB">M-02</label>
+          <input id="mirrorB" type="range" min="-90" max="90" value="0" />
+          <output id="mirrorBValue" for="mirrorB">0°</output>
+        </div>
+        <div class="mini-angle">
+          <label for="mirrorC">M-03</label>
+          <input id="mirrorC" type="range" min="-90" max="90" value="0" />
+          <output id="mirrorCValue" for="mirrorC">0°</output>
+        </div>
+        <div class="mini-angle">
+          <label for="prismAngle">PRISM</label>
+          <input id="prismAngle" type="range" min="-90" max="90" value="0" />
+          <output id="prismAngleValue" for="prismAngle">0°</output>
+        </div>
         <button class="reset-button" id="resetButton" type="button" aria-label="Reset mirror">RESET</button>
         <button class="fire-button" id="fireButton" type="button">
           <span class="fire-dot"></span>
