@@ -168,7 +168,7 @@ window.PrismPhases[27] = (() => {
     if (traceResult.hitReceiver) {
       completed = true;
       shell.scheduleTimer(() => {
-        shell.showSuccess("Mirror trap cleared", "PHASE 27 CLEARED");
+        shell.showSuccess("Mirror trap cleared", "NEXT: PHASE 28");
       }, 300);
     } else if (traceResult.hitTrap) {
       shell.setHint("Beam hit the central trap wall! Adjust mirror angles to bypass it.");
@@ -193,7 +193,7 @@ window.PrismPhases[27] = (() => {
     eyebrow: "LEVEL 3 · PHASE 27 / MIRROR TRAP",
     heading: "Navigate the mirror trap",
     objective: "Incorrectly angled mirrors trap or block the beam. Align all four reflectors to thread around the central barrier into RX-27.",
-    nextPhase: null,
+    nextPhase: 28,
     mount(api) {
       shell = api;
       shell.statusOverlay.innerHTML = `
