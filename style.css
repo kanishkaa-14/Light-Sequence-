@@ -168,7 +168,7 @@ input {
   animation: scan 8s linear infinite;
 }
 
-.match-strip {
+.gate-strip {
   position: absolute;
   top: 18px;
   right: 18px;
@@ -180,25 +180,24 @@ input {
   backdrop-filter: blur(8px);
 }
 
-.match-strip p {
+.gate-strip p {
   margin: 0 0 8px;
   color: var(--muted);
   font: 500 8px "DM Mono", monospace;
   letter-spacing: 0.12em;
 }
 
-.match-list {
+.gate-status-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.match-list span {
-  display: grid;
-  grid-template-columns: 10px 1fr;
+.gate-status-row span {
+  display: flex;
   align-items: center;
-  gap: 5px;
-  min-width: 68px;
+  justify-content: space-between;
+  width: 92px;
   height: 32px;
   padding: 0 6px;
   border-radius: 3px;
@@ -208,15 +207,15 @@ input {
   font: 500 8px "DM Mono", monospace;
 }
 
-.match-list i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+.gate-status-row i {
+  color: #9aa49d;
   font-style: normal;
 }
-.match-list .upper i { background: #91b84a; }
-.match-list .middle i { background: #6689aa; }
-.match-list .lower i { background: #d96d68; }
+
+.gate-status-row b {
+  color: var(--lime-dark);
+  font-size: 9px;
+}
 
 @keyframes scan {
   to { transform: translateY(700%); }
@@ -325,7 +324,7 @@ input {
 .controls {
   height: 96px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(150px, 220px)) 70px 150px;
+  grid-template-columns: minmax(180px, 280px) minmax(180px, 280px) 70px 150px;
   align-items: center;
   justify-content: center;
   gap: 14px;
@@ -334,6 +333,47 @@ input {
   border-radius: 0 0 4px 4px;
   background: rgba(235, 239, 231, 0.72);
   padding: 14px 18px;
+}
+
+.gate-button {
+  height: 58px;
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #f7f8f4;
+  color: var(--ink);
+  cursor: pointer;
+  overflow: hidden;
+  transition: 160ms ease;
+}
+
+.gate-button span,
+.gate-button b {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font: 500 9px "DM Mono", monospace;
+}
+
+.gate-button span {
+  border-right: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.gate-button b {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.gate-button.locked {
+  border-color: #84a91f;
+  background: #edf5d9;
+}
+
+.gate-button.locked b {
+  background: #dde9c2;
 }
 
 .route-control label {
@@ -519,7 +559,7 @@ input[type="range"]::-moz-range-thumb {
 
   .controls {
     height: auto;
-    grid-template-columns: repeat(3, 1fr) 70px 150px;
+    grid-template-columns: 1fr 1fr;
   }
 
   .source-button {

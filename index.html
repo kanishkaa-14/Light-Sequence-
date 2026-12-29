@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prism Lab — Phase VII</title>
+    <title>Prism Lab — Phase VIII</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -23,72 +23,56 @@
         </div>
         <div class="level-meta">
           <span>PHASE</span>
-          <strong>07</strong>
+          <strong>08</strong>
         </div>
       </header>
 
       <section class="mission">
         <div class="mission-copy">
-          <p class="eyebrow">PHASE 7 / COLOR MATCHING</p>
-          <h2>Match each spectrum</h2>
+          <p class="eyebrow">PHASE 8 / ROTATING OPTICAL GATES</p>
+          <h2>Time the rotation</h2>
         </div>
         <p class="objective">
-          Route every colored beam to the receiver with the same spectral response.
+          Lock both rotating gates when their openings form a clear path.
         </p>
       </section>
 
       <section class="lab-card" aria-label="Optical laboratory">
         <canvas id="lab" width="1000" height="620"></canvas>
         <div class="scan-line" aria-hidden="true"></div>
-        <div class="match-strip" aria-label="Receiver colors">
-          <p>RECEIVER RESPONSE</p>
-          <div class="match-list">
-            <span class="upper"><i></i> GREEN</span>
-            <span class="middle"><i></i> BLUE</span>
-            <span class="lower"><i></i> RED</span>
+        <div class="gate-strip" aria-label="Gate status">
+          <p>GATE ALIGNMENT</p>
+          <div class="gate-status-row">
+            <span id="gateAStatus">GATE A <b>0°</b></span>
+            <i>:</i>
+            <span id="gateBStatus">GATE B <b>0°</b></span>
           </div>
         </div>
 
         <div class="hint" id="hint">
           <span class="hint-icon">i</span>
-          <span>Match each spectrum to its correctly colored receiver.</span>
+          <span>Lock Gate A and Gate B in the open position.</span>
         </div>
 
         <div class="success-panel" id="successPanel" aria-live="polite">
           <div class="success-icon">✓</div>
           <div>
             <p>PHASE COMPLETE</p>
-            <h3>All spectral receivers matched</h3>
+            <h3>Rotating gate path established</h3>
           </div>
           <button class="next-button" id="nextButton" type="button">CONTINUE</button>
         </div>
       </section>
 
-      <section class="controls" aria-label="Prism controls">
-        <div class="route-control">
-          <label for="redRoute">RED BEAM</label>
-          <select id="redRoute">
-            <option value="upper" selected>UPPER</option>
-            <option value="middle">MIDDLE</option>
-            <option value="lower">LOWER</option>
-          </select>
-        </div>
-        <div class="route-control">
-          <label for="greenRoute">GREEN BEAM</label>
-          <select id="greenRoute">
-            <option value="upper">UPPER</option>
-            <option value="middle">MIDDLE</option>
-            <option value="lower" selected>LOWER</option>
-          </select>
-        </div>
-        <div class="route-control">
-          <label for="blueRoute">BLUE BEAM</label>
-          <select id="blueRoute">
-            <option value="upper" selected>UPPER</option>
-            <option value="middle">MIDDLE</option>
-            <option value="lower">LOWER</option>
-          </select>
-        </div>
+      <section class="controls" aria-label="Gate controls">
+        <button class="gate-button" id="gateAButton" type="button">
+          <span>GATE A</span>
+          <b>LOCK</b>
+        </button>
+        <button class="gate-button" id="gateBButton" type="button">
+          <span>GATE B</span>
+          <b>LOCK</b>
+        </button>
         <button class="reset-button" id="resetButton" type="button" aria-label="Reset mirror">RESET</button>
         <button class="fire-button" id="fireButton" type="button">
           <span class="fire-dot"></span>
