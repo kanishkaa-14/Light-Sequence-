@@ -333,7 +333,8 @@ input[type="range"]::-moz-range-thumb {
   cursor: grab;
 }
 
-#angleValue {
+#angleAValue,
+#angleBValue {
   height: 46px;
   display: grid;
   place-items: center;
