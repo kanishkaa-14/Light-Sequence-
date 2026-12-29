@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prism Lab — Phase IV</title>
+    <title>Prism Lab — Phase V</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -23,85 +23,62 @@
         </div>
         <div class="level-meta">
           <span>PHASE</span>
-          <strong>04</strong>
+          <strong>05</strong>
         </div>
       </header>
 
       <section class="mission">
         <div class="mission-copy">
-          <p class="eyebrow">PHASE 4 / HIDDEN LIGHT PATH</p>
-          <h2>Read the environment</h2>
+          <p class="eyebrow">PHASE 5 / SEQUENTIAL ACTIVATION</p>
+          <h2>Follow the sequence</h2>
         </div>
         <p class="objective">
-          Use the laboratory indicators to uncover the mirror arrangement.
+          Activate the receivers in the exact order shown on the sequence panel.
         </p>
       </section>
 
       <section class="lab-card" aria-label="Optical laboratory">
         <canvas id="lab" width="1000" height="620"></canvas>
         <div class="scan-line" aria-hidden="true"></div>
-        <div class="clue-strip" aria-label="Environmental clues">
-          <div class="clue">
-            <span>01</span>
-            <b>Dust trace</b>
-            <em>↗ NORTH-EAST</em>
-          </div>
-          <div class="clue">
-            <span>02</span>
-            <b>Thermal fringe</b>
-            <em>→ EAST</em>
-          </div>
-          <div class="clue">
-            <span>03</span>
-            <b>Crystal pulse</b>
-            <em>↘ SOUTH-EAST</em>
+        <div class="sequence-strip" aria-label="Activation sequence">
+          <p>REQUIRED SEQUENCE</p>
+          <div class="sequence-list">
+            <span class="sequence-step" data-step="1">R-02</span>
+            <i>→</i>
+            <span class="sequence-step" data-step="2">R-01</span>
+            <i>→</i>
+            <span class="sequence-step" data-step="3">R-03</span>
           </div>
         </div>
 
         <div class="hint" id="hint">
           <span class="hint-icon">i</span>
-          <span>Observe the clues, then arrange the mirrors.</span>
+          <span>Select light sources in the required receiver order.</span>
         </div>
 
         <div class="success-panel" id="successPanel" aria-live="polite">
           <div class="success-icon">✓</div>
           <div>
             <p>PHASE COMPLETE</p>
-            <h3>Hidden light path discovered</h3>
+            <h3>Sequential link established</h3>
           </div>
           <button class="next-button" id="nextButton" type="button">CONTINUE</button>
         </div>
       </section>
 
       <section class="controls" aria-label="Mirror controls">
-        <div class="angle-control">
-          <label for="angleA">MIRROR 01</label>
-          <div class="slider-row">
-            <span>−90°</span>
-            <input id="angleA" type="range" min="-90" max="90" value="0" step="1" />
-            <span>90°</span>
-          </div>
-        </div>
-        <output id="angleAValue" for="angleA">0°</output>
-
-        <div class="angle-control mirror-two">
-          <label for="angleB">MIRROR 02</label>
-          <div class="slider-row">
-            <span>−90°</span>
-            <input id="angleB" type="range" min="-90" max="90" value="0" step="1" />
-            <span>90°</span>
-          </div>
-        </div>
-        <output id="angleBValue" for="angleB">0°</output>
-        <div class="angle-control mirror-three">
-          <label for="angleC">MIRROR 03</label>
-          <div class="slider-row">
-            <span>−90°</span>
-            <input id="angleC" type="range" min="-90" max="90" value="0" step="1" />
-            <span>90°</span>
-          </div>
-        </div>
-        <output id="angleCValue" for="angleC">0°</output>
+        <button class="source-button" type="button" data-source="1">
+          <span>L-01</span>
+          <b>ACTIVATE R-01</b>
+        </button>
+        <button class="source-button" type="button" data-source="2">
+          <span>L-02</span>
+          <b>ACTIVATE R-02</b>
+        </button>
+        <button class="source-button" type="button" data-source="3">
+          <span>L-03</span>
+          <b>ACTIVATE R-03</b>
+        </button>
         <button class="reset-button" id="resetButton" type="button" aria-label="Reset mirror">RESET</button>
         <button class="fire-button" id="fireButton" type="button">
           <span class="fire-dot"></span>

@@ -168,50 +168,59 @@ input {
   animation: scan 8s linear infinite;
 }
 
-.clue-strip {
+.sequence-strip {
   position: absolute;
   top: 18px;
   right: 18px;
-  display: grid;
-  gap: 7px;
-  width: 178px;
-}
-
-.clue {
-  display: grid;
-  grid-template-columns: 28px 1fr;
-  align-items: center;
-  min-height: 48px;
-  padding: 7px 9px;
+  width: 290px;
+  padding: 11px 12px;
   border: 1px solid rgba(156, 166, 153, 0.68);
   border-radius: 3px;
-  background: rgba(243, 245, 239, 0.9);
+  background: rgba(243, 245, 239, 0.92);
   backdrop-filter: blur(8px);
 }
 
-.clue span {
-  grid-row: 1 / 3;
-  color: var(--lime-dark);
+.sequence-strip p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font: 500 8px "DM Mono", monospace;
+  letter-spacing: 0.12em;
+}
+
+.sequence-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sequence-list i {
+  color: #9aa49d;
+  font-style: normal;
+  font-size: 11px;
+}
+
+.sequence-step {
+  display: grid;
+  place-items: center;
+  min-width: 58px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #f8f9f5;
+  color: #738078;
   font: 500 9px "DM Mono", monospace;
 }
 
-.clue b,
-.clue em {
-  font-family: "DM Mono", monospace;
-}
-
-.clue b {
-  color: #647067;
-  font-size: 8px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.clue em {
-  margin-top: 3px;
+.sequence-step.active {
+  border-color: #aabd82;
+  background: var(--lime);
   color: var(--ink);
-  font-size: 9px;
-  font-style: normal;
+}
+
+.sequence-step.done {
+  border-color: #84a91f;
+  background: #dff1a9;
+  color: var(--ink);
 }
 
 @keyframes scan {
@@ -321,7 +330,7 @@ input {
 .controls {
   height: 96px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(150px, 220px)) repeat(3, 60px) 70px 150px;
+  grid-template-columns: repeat(3, minmax(150px, 220px)) 70px 150px;
   align-items: center;
   justify-content: center;
   gap: 14px;
@@ -330,6 +339,44 @@ input {
   border-radius: 0 0 4px 4px;
   background: rgba(235, 239, 231, 0.72);
   padding: 14px 18px;
+}
+
+.source-button {
+  height: 58px;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #f7f8f4;
+  color: var(--ink);
+  cursor: pointer;
+  overflow: hidden;
+  transition: 160ms ease;
+}
+
+.source-button span {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-right: 1px solid var(--line);
+  background: #e8ece5;
+  font: 500 9px "DM Mono", monospace;
+}
+
+.source-button b {
+  font: 500 9px "DM Mono", monospace;
+  letter-spacing: 0.04em;
+}
+
+.source-button:hover {
+  border-color: #a6b49f;
+  transform: translateY(-1px);
+}
+
+.source-button.used {
+  background: #edf5d9;
+  border-color: #aabd82;
 }
 
 .angle-control label {
