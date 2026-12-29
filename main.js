@@ -244,12 +244,13 @@ function toggleGate(button, gateLetter) {
   beamProgress = 0;
   hint.classList.remove("hidden");
   hint.querySelector("span:last-child").textContent =
-    "Lock both gates near the 0° open position.";
+    "Lock both gates near 0° or 180°.";
 }
 
 function aligned(angle) {
   const normalized = normalizeAngle(angle);
-  return normalized <= 12 || normalized >= 348;
+  return normalized <= 12 || normalized >= 348 ||
+    (normalized >= 168 && normalized <= 192);
 }
 
 function fireBeam() {
