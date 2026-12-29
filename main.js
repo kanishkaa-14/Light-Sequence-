@@ -186,6 +186,6 @@
     requestAnimationFrame(loop);
   }
 
-  loadPhase(22);
+  loadPhase(26);
   requestAnimationFrame(loop);
 })();

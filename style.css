@@ -1513,6 +1513,40 @@ input[type="range"]::-moz-range-thumb {
   box-shadow: 0 0 6px rgba(139, 111, 217, 0.7);
 }
 
+.overload-strip {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 288px;
+  padding: 9px 12px;
+  border: 1px solid rgba(156, 166, 153, 0.68);
+  border-radius: 3px;
+  background: rgba(243, 245, 239, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+.overload-strip p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 5px;
+  color: var(--muted);
+  font: 500 8px "DM Mono", monospace;
+  letter-spacing: 0.12em;
+}
+
+.overload-strip p b {
+  color: var(--ink);
+}
+
+.overload-strip p b.running {
+  color: #b5662d;
+}
+
+.overload-strip p b.blocked {
+  color: #c95852;
+}
+
 .exit-strip {
   position: absolute;
   top: 18px;
@@ -1641,7 +1675,8 @@ input[type="range"]::-moz-range-thumb {
   .rgb-strip,
   .rev-strip,
   .escape-strip,
-  .quantum-strip {
+  .quantum-strip,
+  .overload-strip {
     width: 244px;
     padding: 8px 10px;
   }
