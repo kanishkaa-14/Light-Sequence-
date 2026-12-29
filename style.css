@@ -622,6 +622,83 @@ input[type="range"]::-moz-range-thumb {
   font-size: 11px;
 }
 
+.maze-strip,
+.exit-strip {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 290px;
+  padding: 11px 12px;
+  border: 1px solid rgba(156, 166, 153, 0.68);
+  border-radius: 3px;
+  background: rgba(243, 245, 239, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.maze-strip p,
+.exit-strip p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font: 500 8px "DM Mono", monospace;
+  letter-spacing: 0.12em;
+}
+
+.maze-route,
+.exit-sequence {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.maze-route span,
+.exit-sequence span {
+  min-width: 58px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #f8f9f5;
+  color: #738078;
+  font: 500 8px "DM Mono", monospace;
+}
+
+.maze-route span.active,
+.maze-route span.done,
+.exit-sequence span.active,
+.exit-sequence span.done {
+  border-color: #84a91f;
+  background: #dff1a9;
+  color: var(--ink);
+}
+
+.maze-route i,
+.exit-sequence i {
+  color: #9aa49d;
+  font-style: normal;
+  font-size: 11px;
+}
+
+.maze-target,
+.movement-count {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 500 8px "DM Mono", monospace;
+  letter-spacing: 0.06em;
+}
+
+.maze-target b,
+.movement-count b {
+  float: right;
+  color: var(--lime-dark);
+}
+
+.maze-controls {
+  grid-template-columns: repeat(3, minmax(150px, 1fr)) 70px 150px;
+}
+
 .exit-strip {
   position: absolute;
   top: 18px;

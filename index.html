@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prism Lab — Level 1 Exit</title>
+    <title>Prism Lab — Level 2 Phase 11</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -23,51 +23,49 @@
         </div>
         <div class="level-meta">
           <span>LEVEL</span>
-          <strong>01</strong>
+          <strong>02</strong>
         </div>
       </header>
 
       <section class="mission">
         <div class="mission-copy">
-          <p class="eyebrow">PHASE X / LABORATORY EXIT</p>
-          <h2>Unlock the laboratory</h2>
+          <p class="eyebrow">PHASE 11 / MULTI-DIRECTION PATHS</p>
+          <h2>Navigate the mirror maze</h2>
         </div>
         <p class="objective">
-          Match the spectrum, solve the mirror route, and activate receivers in the exit sequence.
+          Align the reflection surfaces to discover the one route reaching the target receiver.
         </p>
       </section>
 
       <section class="lab-card" aria-label="Optical laboratory">
         <canvas id="lab" width="1000" height="620"></canvas>
         <div class="scan-line" aria-hidden="true"></div>
-        <div class="exit-strip" aria-label="Exit requirements">
-          <p>EXIT REQUIREMENTS</p>
-          <div class="exit-sequence">
-            <span data-order="1">R-02</span><i>→</i>
-            <span data-order="2">R-01</span><i>→</i>
-            <span data-order="3">R-03</span>
+        <div class="maze-strip" aria-label="Maze status">
+          <p>ROUTE STATUS</p>
+          <div class="maze-route">
+            <span id="routeA">NODE A</span><i>→</i>
+            <span id="routeB">NODE B</span><i>→</i>
+            <span id="routeC">NODE C</span>
           </div>
-          <div class="movement-count">
-            MIRROR MOVEMENTS <b id="moveCount">0 / 6</b>
-          </div>
+          <div class="maze-target">TARGET <b>RX-14</b></div>
         </div>
 
         <div class="hint" id="hint">
           <span class="hint-icon">i</span>
-          <span>Set the spectrum and preserve the movement limit.</span>
+          <span>Trace the maze by rotating each reflection node.</span>
         </div>
 
         <div class="success-panel" id="successPanel" aria-live="polite">
           <div class="success-icon">✓</div>
           <div>
             <p>PHASE COMPLETE</p>
-            <h3>Laboratory exit unlocked</h3>
+            <h3>Target receiver reached</h3>
           </div>
-          <button class="next-button" id="nextButton" type="button">ENTER LEVEL 2</button>
+          <button class="next-button" id="nextButton" type="button">CONTINUE</button>
         </div>
       </section>
 
-      <section class="controls combination-controls" aria-label="Exit controls">
+      <section class="controls maze-controls" aria-label="Mirror maze controls">
         <div class="mini-angle">
           <label for="mirrorA">M-01</label>
           <input id="mirrorA" type="range" min="-90" max="90" value="0" />
@@ -79,9 +77,9 @@
           <output id="mirrorBValue" for="mirrorB">0°</output>
         </div>
         <div class="mini-angle">
-          <label for="prismAngle">PRISM</label>
-          <input id="prismAngle" type="range" min="-90" max="90" value="0" />
-          <output id="prismAngleValue" for="prismAngle">0°</output>
+          <label for="mirrorC">M-03</label>
+          <input id="mirrorC" type="range" min="-90" max="90" value="0" />
+          <output id="mirrorCValue" for="mirrorC">0°</output>
         </div>
         <button class="reset-button" id="resetButton" type="button" aria-label="Reset mirror">RESET</button>
         <button class="fire-button" id="fireButton" type="button">
