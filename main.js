@@ -2,8 +2,10 @@ const canvas = document.getElementById("lab");
 const ctx = canvas.getContext("2d");
 const angleAInput = document.getElementById("angleA");
 const angleBInput = document.getElementById("angleB");
+const angleCInput = document.getElementById("angleC");
 const angleAValue = document.getElementById("angleAValue");
 const angleBValue = document.getElementById("angleBValue");
+const angleCValue = document.getElementById("angleCValue");
 const fireButton = document.getElementById("fireButton");
 const resetButton = document.getElementById("resetButton");
 const nextButton = document.getElementById("nextButton");
@@ -11,14 +13,14 @@ const hint = document.getElementById("hint");
 const successPanel = document.getElementById("successPanel");
 
 const source = { x: 150, y: 380 };
-const splitter = { x: 430, y: 380 };
-const mirror = { x: 430, y: 170 };
-const receiverRight = { x: 790, y: 380 };
-const receiverTop = { x: 790, y: 170 };
-const targetAngle = -45;
+const mirrorA = { x: 400, y: 380 };
+const mirrorB = { x: 400, y: 150 };
+const mirrorC = { x: 720, y: 150 };
+const receiver = { x: 720, y: 380 };
 
-let splitterAngle = 0;
-let mirrorAngle = 0;
+let angleA = 0;
+let angleB = 0;
+let angleC = 0;
 let beamVisible = false;
 let beamProgress = 0;
 let completed = false;
@@ -31,7 +33,7 @@ function roundedRect(x, y, w, h, r) {
 
 function drawGrid() {
   ctx.save();
-  ctx.strokeStyle = "rgba(109, 125, 112, 0.11)";
+  ctx.strokeStyle = "rgba(109, 125, 112, 0.09)";
   ctx.lineWidth = 1;
   for (let x = 40; x < 1000; x += 40) {
     ctx.beginPath();
@@ -46,15 +48,13 @@ function drawGrid() {
     ctx.stroke();
   }
 
-  ctx.strokeStyle = "rgba(109, 125, 112, 0.19)";
-  ctx.setLineDash([6, 8]);
+  ctx.strokeStyle = "rgba(132, 169, 31, 0.16)";
+  ctx.setLineDash([3, 9]);
   ctx.beginPath();
-  ctx.moveTo(source.x, source.y);
-  ctx.lineTo(splitter.x, splitter.y);
-  ctx.lineTo(receiverRight.x, receiverRight.y);
-  ctx.moveTo(splitter.x, splitter.y);
-  ctx.lineTo(mirror.x, mirror.y);
-  ctx.lineTo(receiverTop.x, receiverTop.y);
+  ctx.moveTo(mirrorA.x - 150, mirrorA.y);
+  ctx.lineTo(mirrorA.x + 150, mirrorA.y);
+  ctx.moveTo(mirrorA.x, mirrorA.y - 150);
+  ctx.lineTo(mirrorA.x, mirrorA.y + 150);
   ctx.stroke();
   ctx.restore();
 }
@@ -68,8 +68,6 @@ function drawBench() {
   ctx.moveTo(0, 500);
   ctx.lineTo(1000, 500);
   ctx.stroke();
-  ctx.fillStyle = "#cfd7c9";
-  ctx.fillRect(0, 518, 1000, 3);
   ctx.restore();
 }
 
@@ -90,19 +88,14 @@ function drawEmitter() {
   ctx.beginPath();
   ctx.arc(38, 0, 7, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = "#66736d";
-  ctx.fillRect(-4, 25, 8, 32);
-  ctx.fillStyle = "#27322f";
-  roundedRect(-22, 54, 44, 8, 2);
-  ctx.fill();
   ctx.fillStyle = "#75817b";
   ctx.font = '500 9px "DM Mono", monospace';
   ctx.textAlign = "center";
-  ctx.fillText("L-01", 0, 78);
+  ctx.fillText("L-04", 0, 78);
   ctx.restore();
 }
 
-function drawSurface(position, angle, label, isSplitter = false) {
+function drawMirror(position, angle, label) {
   ctx.save();
   ctx.translate(position.x, position.y);
   ctx.fillStyle = "#75817b";
@@ -111,35 +104,19 @@ function drawSurface(position, angle, label, isSplitter = false) {
   roundedRect(-24, 88, 48, 9, 2);
   ctx.fill();
   ctx.rotate(angle * Math.PI / 180);
-
-  ctx.strokeStyle = isSplitter ? "#62736d" : "#4e5a55";
+  ctx.strokeStyle = "#4e5a55";
   ctx.lineWidth = 11;
   ctx.lineCap = "round";
   ctx.beginPath();
   ctx.moveTo(-70, 0);
   ctx.lineTo(70, 0);
   ctx.stroke();
-
-  ctx.strokeStyle = isSplitter ? "#d9ebbd" : "#eef6dc";
+  ctx.strokeStyle = "#eef6dc";
   ctx.lineWidth = 6;
   ctx.beginPath();
   ctx.moveTo(-67, -4);
   ctx.lineTo(67, -4);
   ctx.stroke();
-
-  if (isSplitter) {
-    ctx.save();
-    ctx.rotate(-90 * Math.PI / 180);
-    ctx.strokeStyle = "#9dbb68";
-    ctx.lineWidth = 3;
-    ctx.setLineDash([4, 5]);
-    ctx.beginPath();
-    ctx.moveTo(-82, 0);
-    ctx.lineTo(82, 0);
-    ctx.stroke();
-    ctx.restore();
-  }
-
   ctx.fillStyle = "#27322f";
   ctx.beginPath();
   ctx.arc(-70, 0, 8, 0, Math.PI * 2);
@@ -155,44 +132,48 @@ function drawSurface(position, angle, label, isSplitter = false) {
   ctx.restore();
 }
 
-function drawReceiver(position, label, lit) {
+function drawReceiver() {
   ctx.save();
-  ctx.translate(position.x, position.y);
+  ctx.translate(receiver.x, receiver.y);
   ctx.fillStyle = "#d8ded3";
   roundedRect(-40, -30, 80, 60, 5);
   ctx.fill();
-  ctx.strokeStyle = lit ? "#84a91f" : "#6f7b74";
+  ctx.strokeStyle = completed ? "#84a91f" : "#6f7b74";
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.arc(0, 0, 18, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.fillStyle = lit ? "#b9e45b" : "#87938d";
+  ctx.fillStyle = completed ? "#b9e45b" : "#87938d";
   ctx.beginPath();
-  ctx.arc(0, 0, 9 + (lit ? Math.sin(pulse) * 2 : 0), 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = "#27322f";
-  ctx.beginPath();
-  ctx.moveTo(-12, -30);
-  ctx.lineTo(12, -30);
-  ctx.lineTo(19, -42);
-  ctx.lineTo(-19, -42);
-  ctx.closePath();
+  ctx.arc(0, 0, 9 + (completed ? Math.sin(pulse) * 2 : 0), 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = "#75817b";
   ctx.font = '500 9px "DM Mono", monospace';
   ctx.textAlign = "center";
-  ctx.fillText(lit ? `${label} / ACTIVE` : label, 0, -54);
+  ctx.fillText(completed ? "RECEIVER / ACTIVE" : "RECEIVER", 0, -54);
   ctx.restore();
 }
 
-function reflect(incoming, mirrorAngle) {
-  const radians = mirrorAngle * Math.PI / 180;
-  const tangent = { x: Math.cos(radians), y: Math.sin(radians) };
-  const dot = incoming.x * tangent.x + incoming.y * tangent.y;
-  return {
-    x: 2 * dot * tangent.x - incoming.x,
-    y: 2 * dot * tangent.y - incoming.y
-  };
+function drawEnvironmentalIndicators() {
+  ctx.save();
+  ctx.fillStyle = "rgba(132, 169, 31, 0.18)";
+  ctx.beginPath();
+  ctx.arc(mirrorA.x - 118, mirrorA.y - 118, 22, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#84a91f";
+  ctx.font = '500 9px "DM Mono", monospace';
+  ctx.fillText("↗", mirrorA.x - 121, mirrorA.y - 114);
+
+  ctx.beginPath();
+  ctx.arc(mirrorB.x + 118, mirrorB.y, 22, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillText("→", mirrorB.x + 115, mirrorB.y + 4);
+
+  ctx.beginPath();
+  ctx.arc(mirrorC.x + 118, mirrorC.y + 118, 22, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillText("↘", mirrorC.x + 115, mirrorC.y + 122);
+  ctx.restore();
 }
 
 function pointOnSegment(start, end, progress) {
@@ -216,45 +197,27 @@ function drawBeamSegment(start, end) {
   ctx.restore();
 }
 
-function drawSplitBeam() {
+function drawHiddenBeam() {
   if (!beamVisible) return;
 
   const segments = [
-    { start: { x: source.x + 38, y: source.y }, end: splitter },
-    { start: splitter, end: receiverRight },
-    { start: splitter, end: mirror },
-    { start: mirror, end: receiverTop }
+    { start: { x: source.x + 38, y: source.y }, end: mirrorA },
+    { start: mirrorA, end: mirrorB },
+    { start: mirrorB, end: mirrorC },
+    { start: mirrorC, end: receiver }
   ];
-
   const lengths = segments.map((segment) =>
     Math.hypot(segment.end.x - segment.start.x, segment.end.y - segment.start.y)
   );
-  const total = lengths[0] + lengths[1];
-  const branch1Distance = Math.min(total, total * beamProgress);
-  let remaining = branch1Distance;
+  const total = lengths.reduce((sum, length) => sum + length, 0);
+  let remaining = total * beamProgress;
 
-  segments.slice(0, 2).forEach((segment, index) => {
+  segments.forEach((segment, index) => {
     if (remaining <= 0) return;
     const visible = Math.min(1, remaining / lengths[index]);
     drawBeamSegment(segment.start, pointOnSegment(segment.start, segment.end, visible));
     remaining -= lengths[index];
   });
-
-  if (beamProgress > lengths[0] / (lengths[0] + lengths[2] + lengths[3])) {
-    const reflectedProgress = Math.min(1,
-      (beamProgress - lengths[0] / (lengths[0] + lengths[2] + lengths[3])) /
-      ((lengths[2] + lengths[3]) / (lengths[0] + lengths[2] + lengths[3]))
-    );
-    let reflectedRemaining = reflectedProgress * (lengths[2] + lengths[3]);
-
-    segments.slice(2).forEach((segment, offset) => {
-      if (reflectedRemaining <= 0) return;
-      const index = offset + 2;
-      const visible = Math.min(1, reflectedRemaining / lengths[index]);
-      drawBeamSegment(segment.start, pointOnSegment(segment.start, segment.end, visible));
-      reflectedRemaining -= lengths[index];
-    });
-  }
 }
 
 function render() {
@@ -262,17 +225,18 @@ function render() {
   drawGrid();
   drawBench();
   drawEmitter();
-  drawSurface(splitter, splitterAngle, "BS-01", true);
-  drawSurface(mirror, mirrorAngle, "M-02");
-  drawReceiver(receiverRight, "R-01", completed);
-  drawReceiver(receiverTop, "R-02", completed);
-  drawSplitBeam();
+  drawEnvironmentalIndicators();
+  drawMirror(mirrorA, angleA, "M-01");
+  drawMirror(mirrorB, angleB, "M-02");
+  drawMirror(mirrorC, angleC, "M-03");
+  drawReceiver();
+  drawHiddenBeam();
 }
 
 function animate() {
   pulse += 0.08;
   if (beamVisible && beamProgress < 1) {
-    beamProgress = Math.min(1, beamProgress + 0.008);
+    beamProgress = Math.min(1, beamProgress + 0.007);
   }
   render();
   requestAnimationFrame(animate);
@@ -283,17 +247,19 @@ function formatAngle(angle) {
 }
 
 function updateAngles() {
-  splitterAngle = Number(angleAInput.value);
-  mirrorAngle = Number(angleBInput.value);
-  angleAValue.textContent = formatAngle(splitterAngle);
-  angleBValue.textContent = formatAngle(mirrorAngle);
+  angleA = Number(angleAInput.value);
+  angleB = Number(angleBInput.value);
+  angleC = Number(angleCInput.value);
+  angleAValue.textContent = formatAngle(angleA);
+  angleBValue.textContent = formatAngle(angleB);
+  angleCValue.textContent = formatAngle(angleC);
   beamVisible = false;
   beamProgress = 0;
   completed = false;
   successPanel.classList.remove("visible");
   hint.classList.remove("hidden");
   hint.querySelector("span:last-child").textContent =
-    "Align the splitter and mirror, then fire the beam.";
+    "Observe the clues, then arrange the mirrors.";
   render();
 }
 
@@ -304,8 +270,9 @@ function fireBeam() {
   hint.classList.add("hidden");
 
   const aligned =
-    Math.abs(splitterAngle - targetAngle) <= 2 &&
-    Math.abs(mirrorAngle - targetAngle) <= 2;
+    Math.abs(angleA + 45) <= 2 &&
+    Math.abs(angleB - 45) <= 2 &&
+    Math.abs(angleC + 45) <= 2;
 
   window.setTimeout(() => {
     if (aligned) {
@@ -313,20 +280,22 @@ function fireBeam() {
       successPanel.classList.add("visible");
     } else {
       hint.querySelector("span:last-child").textContent =
-        "One receiver missed the beam. Align both surfaces near −45°.";
+        "The environment remains dark. Compare the three indicator directions.";
       hint.classList.remove("hidden");
     }
-  }, 3200);
+  }, 3800);
 }
 
 function resetLab() {
   angleAInput.value = "0";
   angleBInput.value = "0";
+  angleCInput.value = "0";
   updateAngles();
 }
 
 angleAInput.addEventListener("input", updateAngles);
 angleBInput.addEventListener("input", updateAngles);
+angleCInput.addEventListener("input", updateAngles);
 fireButton.addEventListener("click", fireBeam);
 resetButton.addEventListener("click", resetLab);
 nextButton.addEventListener("click", () => {

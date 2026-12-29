@@ -321,7 +321,7 @@ input {
 .controls {
   height: 96px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(150px, 220px)) repeat(3, 60px) 150px;
+  grid-template-columns: repeat(3, minmax(150px, 220px)) repeat(3, 60px) 70px 150px;
   align-items: center;
   justify-content: center;
   gap: 14px;
@@ -380,7 +380,8 @@ input[type="range"]::-moz-range-thumb {
 }
 
 #angleAValue,
-#angleBValue {
+#angleBValue,
+#angleCValue {
   height: 46px;
   display: grid;
   place-items: center;
@@ -456,7 +457,7 @@ input[type="range"]::-moz-range-thumb {
 
   .controls {
     height: auto;
-    grid-template-columns: 1fr 60px 1fr 60px;
+    grid-template-columns: 1fr 60px;
   }
 
   .reset-button,
@@ -470,6 +471,10 @@ input[type="range"]::-moz-range-thumb {
 
   .hint {
     max-width: calc(100% - 40px);
+  }
+
+  .clue-strip {
+    width: 160px;
   }
 }
 
