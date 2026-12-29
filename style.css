@@ -504,7 +504,15 @@ input[type="range"]::-moz-range-thumb {
 
   .controls {
     height: auto;
-    grid-template-columns: 1fr 60px;
+    grid-template-columns: repeat(3, 1fr) 70px 150px;
+  }
+
+  .source-button {
+    grid-template-columns: 42px 1fr;
+  }
+
+  .source-button b {
+    font-size: 8px;
   }
 
   .reset-button,
