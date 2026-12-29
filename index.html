@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prism Lab — Level 1</title>
+    <title>Prism Lab — Phase II</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -22,18 +22,18 @@
           </div>
         </div>
         <div class="level-meta">
-          <span>LEVEL</span>
-          <strong>01</strong>
+          <span>PHASE</span>
+          <strong>02</strong>
         </div>
       </header>
 
       <section class="mission">
         <div class="mission-copy">
-          <p class="eyebrow">PHASE 1 / FIRST REFLECTION</p>
-          <h2>Direct the light</h2>
+          <p class="eyebrow">PHASE 2 / MIRROR ROTATION</p>
+          <h2>Redirect the beam</h2>
         </div>
         <p class="objective">
-          Align the mirror to redirect the laser beam into the receiver.
+          Rotate both mirrors to route the laser around the laboratory and into the receiver.
         </p>
       </section>
 
@@ -50,7 +50,7 @@
           <div class="success-icon">✓</div>
           <div>
             <p>PHASE COMPLETE</p>
-            <h3>First reflection established</h3>
+            <h3>Mirror route established</h3>
           </div>
           <button class="next-button" id="nextButton" type="button">CONTINUE</button>
         </div>
@@ -58,14 +58,24 @@
 
       <section class="controls" aria-label="Mirror controls">
         <div class="angle-control">
-          <label for="angle">MIRROR ANGLE</label>
+          <label for="angleA">MIRROR 01</label>
           <div class="slider-row">
             <span>−90°</span>
-            <input id="angle" type="range" min="-90" max="90" value="0" step="1" />
+            <input id="angleA" type="range" min="-90" max="90" value="0" step="1" />
             <span>90°</span>
           </div>
         </div>
-        <output id="angleValue" for="angle">0°</output>
+        <output id="angleAValue" for="angleA">0°</output>
+
+        <div class="angle-control mirror-two">
+          <label for="angleB">MIRROR 02</label>
+          <div class="slider-row">
+            <span>−90°</span>
+            <input id="angleB" type="range" min="-90" max="90" value="0" step="1" />
+            <span>90°</span>
+          </div>
+        </div>
+        <output id="angleBValue" for="angleB">0°</output>
         <button class="reset-button" id="resetButton" type="button" aria-label="Reset mirror">RESET</button>
         <button class="fire-button" id="fireButton" type="button">
           <span class="fire-dot"></span>

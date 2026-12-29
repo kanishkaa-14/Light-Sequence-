@@ -275,7 +275,7 @@ input {
 .controls {
   height: 96px;
   display: grid;
-  grid-template-columns: minmax(260px, 430px) 66px 70px 150px;
+  grid-template-columns: minmax(180px, 280px) 66px minmax(180px, 280px) 66px 70px 150px;
   align-items: center;
   justify-content: center;
   gap: 14px;
@@ -409,7 +409,7 @@ input[type="range"]::-moz-range-thumb {
 
   .controls {
     height: auto;
-    grid-template-columns: 1fr 60px;
+    grid-template-columns: 1fr 60px 1fr 60px;
   }
 
   .reset-button,
