@@ -13,7 +13,9 @@
   const successPanel = document.getElementById("successPanel");
   const successTitle = document.getElementById("successTitle");
   const nextButton = document.getElementById("nextButton");
+  const levelBadge = document.getElementById("levelBadge");
   const phaseTabs = [...document.querySelectorAll(".phase-tab")];
+  const levelTabs = [...document.querySelectorAll(".level-tab")];
 
   let activePhase = null;
   let timers = [];
@@ -91,15 +93,34 @@
     headingEl.textContent = phase.heading;
     objectiveEl.textContent = phase.objective;
 
+    const level = phase.level || (phaseNumber >= 21 ? 3 : 2);
+    if (levelBadge) {
+      levelBadge.textContent = String(level).padStart(2, "0");
+      levelBadge.classList.toggle("level-3", level === 3);
+    }
+    eyebrowEl.classList.toggle("level-3", level === 3);
+
+    levelTabs.forEach((lt) => {
+      lt.classList.toggle("active", Number(lt.dataset.level) === level);
+    });
     phaseTabs.forEach((tab) => {
+      const belongs = Number(tab.dataset.level) === level;
+      tab.hidden = !belongs;
       tab.classList.toggle("active", Number(tab.dataset.phase) === phaseNumber);
     });
 
-    nextButton.textContent = phase.nextPhase ? `NEXT: PHASE ${phase.nextPhase}` : "LEVEL 2 COMPLETE";
+    nextButton.textContent = phase.nextPhase ? `NEXT: PHASE ${phase.nextPhase}` : `PHASE ${phaseNumber} CLEARED`;
     nextButton.disabled = false;
     phase.mount(shellApi);
     resizeCanvas();
   }
+
+  levelTabs.forEach((lt) => {
+    lt.addEventListener("click", () => {
+      const lvl = Number(lt.dataset.level);
+      loadPhase(lvl === 3 ? 21 : 12);
+    });
+  });
 
   phaseTabs.forEach((tab) => {
     tab.addEventListener("click", () => loadPhase(Number(tab.dataset.phase)));
@@ -165,6 +186,6 @@
     requestAnimationFrame(loop);
   }
 
-  loadPhase(19);
+  loadPhase(21);
   requestAnimationFrame(loop);
 })();

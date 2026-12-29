@@ -1408,6 +1408,87 @@ input[type="range"]::-moz-range-thumb {
   color: #a85624;
 }
 
+.level-tab {
+  width: 24px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 600 10px "DM Mono", monospace;
+  cursor: pointer;
+  transition: 150ms ease;
+}
+
+.level-tab:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.level-tab.active {
+  background: #2f3e3b;
+  color: #edf6cf;
+}
+
+.level-tab.active[data-level="3"] {
+  background: #224452;
+  color: #7ee3f0;
+}
+
+.switcher-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 3px;
+  background: var(--line);
+}
+
+.phase-tab[hidden] {
+  display: none;
+}
+
+.level-meta strong.level-3 {
+  background: #1f4452;
+  color: #7ee3f0;
+}
+
+.eyebrow.level-3 {
+  color: #2d8799;
+}
+
+.quantum-strip {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 268px;
+  padding: 9px 12px;
+  border: 1px solid rgba(90, 143, 154, 0.55);
+  border-radius: 3px;
+  background: rgba(243, 246, 245, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+.quantum-strip p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 7px;
+  color: var(--muted);
+  font: 500 8px "DM Mono", monospace;
+  letter-spacing: 0.12em;
+}
+
+.quantum-strip p b {
+  color: #2d8799;
+}
+
+.quantum-strip p b.ready {
+  color: var(--lime-dark);
+}
+
+.quantum-controls {
+  grid-template-columns: repeat(4, minmax(128px, 1fr)) 74px 144px;
+}
+
 .exit-strip {
   position: absolute;
   top: 18px;
@@ -1499,7 +1580,8 @@ input[type="range"]::-moz-range-thumb {
   .energy-controls,
   .lock-controls,
   .obstacle-controls,
-  .escape-controls {
+  .escape-controls,
+  .quantum-controls {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -1514,7 +1596,9 @@ input[type="range"]::-moz-range-thumb {
   .obstacle-controls .reset-button,
   .obstacle-controls .fire-button,
   .escape-controls .reset-button,
-  .escape-controls .fire-button {
+  .escape-controls .fire-button,
+  .quantum-controls .reset-button,
+  .quantum-controls .fire-button {
     width: 100%;
   }
 
@@ -1529,7 +1613,8 @@ input[type="range"]::-moz-range-thumb {
   .obstacle-strip,
   .rgb-strip,
   .rev-strip,
-  .escape-strip {
+  .escape-strip,
+  .quantum-strip {
     width: 244px;
     padding: 8px 10px;
   }

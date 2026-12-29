@@ -254,7 +254,7 @@ window.PrismPhases[20] = (() => {
         completed = true;
         latchActive = false;
         shell.scheduleTimer(() => {
-          shell.showSuccess(`Level 3 Unlocked! (${energyLeft} E left)`, "LEVEL 3 UNLOCKED");
+          shell.showSuccess(`Level 3 Unlocked! (${energyLeft} E left)`, "ENTER LEVEL 3");
         }, 320);
       } else {
         if (!latchActive) {
@@ -395,7 +395,7 @@ window.PrismPhases[20] = (() => {
     eyebrow: "PHASE 20 / REFLECTIVE MAZE ESCAPE",
     heading: "Unlock Level 3",
     objective: "Combine the moving mirror (M-02), colour filters (FLT-R / FLT-B), energy budget (125 E), and timed receiver latches to escape Level 2.",
-    nextPhase: null,
+    nextPhase: 21,
     mount(api) {
       shell = api;
       shell.statusOverlay.innerHTML = `
