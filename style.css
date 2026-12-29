@@ -325,7 +325,7 @@ input {
 .controls {
   height: 96px;
   display: grid;
-  grid-template-columns: minmax(260px, 430px) 66px 70px 150px;
+  grid-template-columns: repeat(3, minmax(150px, 220px)) 70px 150px;
   align-items: center;
   justify-content: center;
   gap: 14px;
@@ -334,6 +334,26 @@ input {
   border-radius: 0 0 4px 4px;
   background: rgba(235, 239, 231, 0.72);
   padding: 14px 18px;
+}
+
+.route-control label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font: 500 9px "DM Mono", monospace;
+  letter-spacing: 0.08em;
+}
+
+.route-control select {
+  width: 100%;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #f8f9f5;
+  color: var(--ink);
+  padding: 0 10px;
+  font: 500 10px "DM Mono", monospace;
+  outline: none;
 }
 
 .source-button {
