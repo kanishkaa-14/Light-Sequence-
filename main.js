@@ -11,13 +11,14 @@ const hint = document.getElementById("hint");
 const successPanel = document.getElementById("successPanel");
 
 const source = { x: 150, y: 380 };
-const mirrorA = { x: 430, y: 380 };
-const mirrorB = { x: 430, y: 170 };
-const receiver = { x: 790, y: 170 };
+const splitter = { x: 430, y: 380 };
+const mirror = { x: 430, y: 170 };
+const receiverRight = { x: 790, y: 380 };
+const receiverTop = { x: 790, y: 170 };
 const targetAngle = -45;
 
-let angleA = 0;
-let angleB = 0;
+let splitterAngle = 0;
+let mirrorAngle = 0;
 let beamVisible = false;
 let beamProgress = 0;
 let completed = false;
@@ -49,9 +50,11 @@ function drawGrid() {
   ctx.setLineDash([6, 8]);
   ctx.beginPath();
   ctx.moveTo(source.x, source.y);
-  ctx.lineTo(mirrorA.x, mirrorA.y);
-  ctx.lineTo(mirrorB.x, mirrorB.y);
-  ctx.lineTo(receiver.x, receiver.y);
+  ctx.lineTo(splitter.x, splitter.y);
+  ctx.lineTo(receiverRight.x, receiverRight.y);
+  ctx.moveTo(splitter.x, splitter.y);
+  ctx.lineTo(mirror.x, mirror.y);
+  ctx.lineTo(receiverTop.x, receiverTop.y);
   ctx.stroke();
   ctx.restore();
 }
@@ -99,7 +102,7 @@ function drawEmitter() {
   ctx.restore();
 }
 
-function drawMirror(position, angle, label) {
+function drawSurface(position, angle, label, isSplitter = false) {
   ctx.save();
   ctx.translate(position.x, position.y);
   ctx.fillStyle = "#75817b";
@@ -108,25 +111,42 @@ function drawMirror(position, angle, label) {
   roundedRect(-24, 88, 48, 9, 2);
   ctx.fill();
   ctx.rotate(angle * Math.PI / 180);
-  ctx.strokeStyle = "#4e5a55";
+
+  ctx.strokeStyle = isSplitter ? "#62736d" : "#4e5a55";
   ctx.lineWidth = 11;
   ctx.lineCap = "round";
   ctx.beginPath();
   ctx.moveTo(-70, 0);
   ctx.lineTo(70, 0);
   ctx.stroke();
-  ctx.strokeStyle = "#eef6dc";
+
+  ctx.strokeStyle = isSplitter ? "#d9ebbd" : "#eef6dc";
   ctx.lineWidth = 6;
   ctx.beginPath();
   ctx.moveTo(-67, -4);
   ctx.lineTo(67, -4);
   ctx.stroke();
+
+  if (isSplitter) {
+    ctx.save();
+    ctx.rotate(-90 * Math.PI / 180);
+    ctx.strokeStyle = "#9dbb68";
+    ctx.lineWidth = 3;
+    ctx.setLineDash([4, 5]);
+    ctx.beginPath();
+    ctx.moveTo(-82, 0);
+    ctx.lineTo(82, 0);
+    ctx.stroke();
+    ctx.restore();
+  }
+
   ctx.fillStyle = "#27322f";
   ctx.beginPath();
   ctx.arc(-70, 0, 8, 0, Math.PI * 2);
   ctx.arc(70, 0, 8, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
+
   ctx.save();
   ctx.fillStyle = "#75817b";
   ctx.font = '500 9px "DM Mono", monospace';
@@ -135,20 +155,20 @@ function drawMirror(position, angle, label) {
   ctx.restore();
 }
 
-function drawReceiver() {
+function drawReceiver(position, label, lit) {
   ctx.save();
-  ctx.translate(receiver.x, receiver.y);
+  ctx.translate(position.x, position.y);
   ctx.fillStyle = "#d8ded3";
   roundedRect(-40, -30, 80, 60, 5);
   ctx.fill();
-  ctx.strokeStyle = completed ? "#84a91f" : "#6f7b74";
+  ctx.strokeStyle = lit ? "#84a91f" : "#6f7b74";
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.arc(0, 0, 18, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.fillStyle = completed ? "#b9e45b" : "#87938d";
+  ctx.fillStyle = lit ? "#b9e45b" : "#87938d";
   ctx.beginPath();
-  ctx.arc(0, 0, 9 + (completed ? Math.sin(pulse) * 2 : 0), 0, Math.PI * 2);
+  ctx.arc(0, 0, 9 + (lit ? Math.sin(pulse) * 2 : 0), 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = "#27322f";
   ctx.beginPath();
@@ -161,7 +181,7 @@ function drawReceiver() {
   ctx.fillStyle = "#75817b";
   ctx.font = '500 9px "DM Mono", monospace';
   ctx.textAlign = "center";
-  ctx.fillText(completed ? "RECEIVER / ACTIVE" : "RECEIVER", 0, -54);
+  ctx.fillText(lit ? `${label} / ACTIVE` : label, 0, -54);
   ctx.restore();
 }
 
@@ -172,6 +192,13 @@ function reflect(incoming, mirrorAngle) {
   return {
     x: 2 * dot * tangent.x - incoming.x,
     y: 2 * dot * tangent.y - incoming.y
+  };
+}
+
+function pointOnSegment(start, end, progress) {
+  return {
+    x: start.x + (end.x - start.x) * progress,
+    y: start.y + (end.y - start.y) * progress
   };
 }
 
@@ -189,47 +216,45 @@ function drawBeamSegment(start, end) {
   ctx.restore();
 }
 
-function pointOnSegment(start, end, progress) {
-  return {
-    x: start.x + (end.x - start.x) * progress,
-    y: start.y + (end.y - start.y) * progress
-  };
-}
-
-function drawBeam() {
+function drawSplitBeam() {
   if (!beamVisible) return;
 
-  const secondDirection = reflect({ x: 1, y: 0 }, angleA);
-  const secondEnd = secondDirection.y < 0
-    ? { x: mirrorA.x, y: mirrorA.y - 210 }
-    : pointOnSegment(mirrorA, mirrorB, 1);
-
-  const thirdDirection = reflect(secondDirection, angleB);
-  const thirdEnd = {
-    x: mirrorB.x + thirdDirection.x * 500,
-    y: mirrorB.y + thirdDirection.y * 500
-  };
-
   const segments = [
-    { start: { x: source.x + 38, y: source.y }, end: mirrorA },
-    { start: mirrorA, end: mirrorB },
-    { start: mirrorB, end: thirdDirection.x >= 0 ? receiver : thirdEnd }
+    { start: { x: source.x + 38, y: source.y }, end: splitter },
+    { start: splitter, end: receiverRight },
+    { start: splitter, end: mirror },
+    { start: mirror, end: receiverTop }
   ];
 
-  const segmentLengths = segments.map((segment) =>
+  const lengths = segments.map((segment) =>
     Math.hypot(segment.end.x - segment.start.x, segment.end.y - segment.start.y)
   );
-  const totalLength = segmentLengths.reduce((sum, length) => sum + length, 0);
-  const traveled = totalLength * beamProgress;
+  const total = lengths[0] + lengths[1];
+  const branch1Distance = Math.min(total, total * beamProgress);
+  let remaining = branch1Distance;
 
-  let remaining = traveled;
-  segments.forEach((segment, index) => {
-    const length = segmentLengths[index];
+  segments.slice(0, 2).forEach((segment, index) => {
     if (remaining <= 0) return;
-    const visibleProgress = Math.min(1, remaining / length);
-    drawBeamSegment(segment.start, pointOnSegment(segment.start, segment.end, visibleProgress));
-    remaining -= length;
+    const visible = Math.min(1, remaining / lengths[index]);
+    drawBeamSegment(segment.start, pointOnSegment(segment.start, segment.end, visible));
+    remaining -= lengths[index];
   });
+
+  if (beamProgress > lengths[0] / (lengths[0] + lengths[2] + lengths[3])) {
+    const reflectedProgress = Math.min(1,
+      (beamProgress - lengths[0] / (lengths[0] + lengths[2] + lengths[3])) /
+      ((lengths[2] + lengths[3]) / (lengths[0] + lengths[2] + lengths[3]))
+    );
+    let reflectedRemaining = reflectedProgress * (lengths[2] + lengths[3]);
+
+    segments.slice(2).forEach((segment, offset) => {
+      if (reflectedRemaining <= 0) return;
+      const index = offset + 2;
+      const visible = Math.min(1, reflectedRemaining / lengths[index]);
+      drawBeamSegment(segment.start, pointOnSegment(segment.start, segment.end, visible));
+      reflectedRemaining -= lengths[index];
+    });
+  }
 }
 
 function render() {
@@ -237,16 +262,17 @@ function render() {
   drawGrid();
   drawBench();
   drawEmitter();
-  drawMirror(mirrorA, angleA, "M-01");
-  drawMirror(mirrorB, angleB, "M-02");
-  drawReceiver();
-  drawBeam();
+  drawSurface(splitter, splitterAngle, "BS-01", true);
+  drawSurface(mirror, mirrorAngle, "M-02");
+  drawReceiver(receiverRight, "R-01", completed);
+  drawReceiver(receiverTop, "R-02", completed);
+  drawSplitBeam();
 }
 
 function animate() {
   pulse += 0.08;
   if (beamVisible && beamProgress < 1) {
-    beamProgress = Math.min(1, beamProgress + 0.012);
+    beamProgress = Math.min(1, beamProgress + 0.008);
   }
   render();
   requestAnimationFrame(animate);
@@ -257,17 +283,17 @@ function formatAngle(angle) {
 }
 
 function updateAngles() {
-  angleA = Number(angleAInput.value);
-  angleB = Number(angleBInput.value);
-  angleAValue.textContent = formatAngle(angleA);
-  angleBValue.textContent = formatAngle(angleB);
+  splitterAngle = Number(angleAInput.value);
+  mirrorAngle = Number(angleBInput.value);
+  angleAValue.textContent = formatAngle(splitterAngle);
+  angleBValue.textContent = formatAngle(mirrorAngle);
   beamVisible = false;
   beamProgress = 0;
   completed = false;
   successPanel.classList.remove("visible");
   hint.classList.remove("hidden");
   hint.querySelector("span:last-child").textContent =
-    "Rotate both mirrors, then fire the beam.";
+    "Align the splitter and mirror, then fire the beam.";
   render();
 }
 
@@ -278,8 +304,8 @@ function fireBeam() {
   hint.classList.add("hidden");
 
   const aligned =
-    Math.abs(angleA - targetAngle) <= 2 &&
-    Math.abs(angleB - targetAngle) <= 2;
+    Math.abs(splitterAngle - targetAngle) <= 2 &&
+    Math.abs(mirrorAngle - targetAngle) <= 2;
 
   window.setTimeout(() => {
     if (aligned) {
@@ -287,10 +313,10 @@ function fireBeam() {
       successPanel.classList.add("visible");
     } else {
       hint.querySelector("span:last-child").textContent =
-        "Beam lost in the laboratory. Align both mirrors near −45°.";
+        "One receiver missed the beam. Align both surfaces near −45°.";
       hint.classList.remove("hidden");
     }
-  }, 2400);
+  }, 3200);
 }
 
 function resetLab() {

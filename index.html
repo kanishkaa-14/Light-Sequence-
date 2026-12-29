@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prism Lab — Phase II</title>
+    <title>Prism Lab — Phase III</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -23,17 +23,17 @@
         </div>
         <div class="level-meta">
           <span>PHASE</span>
-          <strong>02</strong>
+          <strong>03</strong>
         </div>
       </header>
 
       <section class="mission">
         <div class="mission-copy">
-          <p class="eyebrow">PHASE 2 / MIRROR ROTATION</p>
-          <h2>Redirect the beam</h2>
+          <p class="eyebrow">PHASE 3 / DUAL RECEIVERS</p>
+          <h2>Split the light</h2>
         </div>
         <p class="objective">
-          Rotate both mirrors to route the laser around the laboratory and into the receiver.
+          Position the beam splitter and redirection mirror to activate both receivers.
         </p>
       </section>
 
@@ -43,14 +43,14 @@
 
         <div class="hint" id="hint">
           <span class="hint-icon">i</span>
-          <span>Rotate both mirrors, then fire the beam.</span>
+          <span>Align the splitter and mirror, then fire the beam.</span>
         </div>
 
         <div class="success-panel" id="successPanel" aria-live="polite">
           <div class="success-icon">✓</div>
           <div>
             <p>PHASE COMPLETE</p>
-            <h3>Mirror route established</h3>
+            <h3>Dual receiver link established</h3>
           </div>
           <button class="next-button" id="nextButton" type="button">CONTINUE</button>
         </div>
@@ -58,7 +58,7 @@
 
       <section class="controls" aria-label="Mirror controls">
         <div class="angle-control">
-          <label for="angleA">MIRROR 01</label>
+          <label for="angleA">BEAM SPLITTER</label>
           <div class="slider-row">
             <span>−90°</span>
             <input id="angleA" type="range" min="-90" max="90" value="0" step="1" />
@@ -68,7 +68,7 @@
         <output id="angleAValue" for="angleA">0°</output>
 
         <div class="angle-control mirror-two">
-          <label for="angleB">MIRROR 02</label>
+          <label for="angleB">REDIRECTION MIRROR</label>
           <div class="slider-row">
             <span>−90°</span>
             <input id="angleB" type="range" min="-90" max="90" value="0" step="1" />
