@@ -1,31 +1,29 @@
 const canvas = document.getElementById("lab");
 const ctx = canvas.getContext("2d");
-const redRoute = document.getElementById("redRoute");
-const greenRoute = document.getElementById("greenRoute");
-const blueRoute = document.getElementById("blueRoute");
+const gateAButton = document.getElementById("gateAButton");
+const gateBButton = document.getElementById("gateBButton");
+const gateAStatus = document.getElementById("gateAStatus");
+const gateBStatus = document.getElementById("gateBStatus");
 const resetButton = document.getElementById("resetButton");
 const fireButton = document.getElementById("fireButton");
 const nextButton = document.getElementById("nextButton");
 const hint = document.getElementById("hint");
 const successPanel = document.getElementById("successPanel");
 
-const prism = { x: 430, y: 320 };
 const source = { x: 150, y: 320 };
-const receiverPositions = {
-  upper: { x: 790, y: 170 },
-  middle: { x: 790, y: 320 },
-  lower: { x: 790, y: 470 }
-};
-const beams = [
-  { name: "RED", color: "#d96d68", route: redRoute, target: "lower" },
-  { name: "GREEN", color: "#91b84a", route: greenRoute, target: "upper" },
-  { name: "BLUE", color: "#6689aa", route: blueRoute, target: "middle" }
-];
+const gateA = { x: 430, y: 320 };
+const gateB = { x: 610, y: 320 };
+const receiver = { x: 820, y: 320 };
 
+let gateAAngle = 30;
+let gateBAngle = 210;
+let gateALocked = false;
+let gateBLocked = false;
 let beamVisible = false;
 let beamProgress = 0;
 let completed = false;
 let pulse = 0;
+let lastTime = performance.now();
 
 function roundedRect(x, y, w, h, r) {
   ctx.beginPath();
@@ -83,56 +81,69 @@ function drawEmitter() {
   ctx.fillStyle = "#75817b";
   ctx.font = '500 9px "DM Mono", monospace';
   ctx.textAlign = "center";
-  ctx.fillText("WHITE / L-07", 0, 78);
+  ctx.fillText("L-08", 0, 78);
   ctx.restore();
 }
 
-function drawPrism() {
+function drawGate(position, angle, locked, label) {
   ctx.save();
-  ctx.translate(prism.x, prism.y);
-  ctx.shadowColor = "rgba(152, 199, 210, 0.45)";
-  ctx.shadowBlur = 18;
-  ctx.fillStyle = "rgba(205, 229, 226, 0.52)";
-  ctx.beginPath();
-  ctx.moveTo(0, -88);
-  ctx.lineTo(86, 62);
-  ctx.lineTo(-86, 62);
-  ctx.closePath();
+  ctx.translate(position.x, position.y);
+
+  ctx.fillStyle = "#75817b";
+  ctx.fillRect(-5, 46, 10, 58);
+  ctx.fillStyle = "#27322f";
+  roundedRect(-24, 100, 48, 9, 2);
   ctx.fill();
-  ctx.shadowBlur = 0;
-  ctx.strokeStyle = "rgba(86, 112, 112, 0.76)";
-  ctx.lineWidth = 5;
+
+  ctx.rotate(angle * Math.PI / 180);
+  ctx.strokeStyle = locked ? "#84a91f" : "#4e5a55";
+  ctx.lineWidth = 8;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.arc(0, 0, 64, 0, Math.PI * 2);
   ctx.stroke();
+
+  ctx.strokeStyle = "#eef6dc";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(-64, 0);
+  ctx.lineTo(64, 0);
+  ctx.stroke();
+
+  ctx.fillStyle = locked ? "#b9e45b" : "#27322f";
+  ctx.beginPath();
+  ctx.arc(-64, 0, 7, 0, Math.PI * 2);
+  ctx.arc(64, 0, 7, 0, Math.PI * 2);
+  ctx.fill();
   ctx.restore();
 
   ctx.save();
   ctx.fillStyle = "#75817b";
   ctx.font = '500 9px "DM Mono", monospace';
   ctx.textAlign = "center";
-  ctx.fillText("SPECTRAL PRISM", prism.x, prism.y + 125);
+  ctx.fillText(label, position.x, position.y + 125);
   ctx.restore();
 }
 
-function drawReceiver(position, label, color) {
-  const lit = completed;
+function drawReceiver() {
   ctx.save();
-  ctx.translate(position.x, position.y);
+  ctx.translate(receiver.x, receiver.y);
   ctx.fillStyle = "#d8ded3";
   roundedRect(-40, -30, 80, 60, 5);
   ctx.fill();
-  ctx.strokeStyle = lit ? color : "#6f7b74";
+  ctx.strokeStyle = completed ? "#84a91f" : "#6f7b74";
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.arc(0, 0, 18, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.fillStyle = lit ? color : "#87938d";
+  ctx.fillStyle = completed ? "#b9e45b" : "#87938d";
   ctx.beginPath();
-  ctx.arc(0, 0, 9 + (lit ? Math.sin(pulse) * 2 : 0), 0, Math.PI * 2);
+  ctx.arc(0, 0, 9 + (completed ? Math.sin(pulse) * 2 : 0), 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = "#75817b";
   ctx.font = '500 9px "DM Mono", monospace';
   ctx.textAlign = "center";
-  ctx.fillText(lit ? `${label} / ACTIVE` : `${label} RECEIVER`, 0, -54);
+  ctx.fillText(completed ? "RECEIVER / ACTIVE" : "RECEIVER", 0, -54);
   ctx.restore();
 }
 
@@ -143,12 +154,12 @@ function pointOnSegment(start, end, progress) {
   };
 }
 
-function drawBeamSegment(start, end, color) {
+function drawBeamSegment(start, end) {
   ctx.save();
   ctx.lineCap = "round";
-  ctx.shadowColor = color;
-  ctx.shadowBlur = 16;
-  ctx.strokeStyle = color;
+  ctx.shadowColor = "#b9e45b";
+  ctx.shadowBlur = 18;
+  ctx.strokeStyle = "rgba(224, 252, 158, 0.95)";
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(start.x, start.y);
@@ -157,24 +168,25 @@ function drawBeamSegment(start, end, color) {
   ctx.restore();
 }
 
-function drawBeams() {
+function drawBeam() {
   if (!beamVisible) return;
 
-  const entrance = { x: prism.x - 86, y: prism.y };
-  const inputProgress = Math.min(1, beamProgress * 2.5);
-  drawBeamSegment(
-    { x: source.x + 38, y: source.y },
-    pointOnSegment({ x: source.x + 38, y: source.y }, entrance, inputProgress),
-    "#edf6cf"
+  const segments = [
+    { start: { x: source.x + 38, y: source.y }, end: gateA },
+    { start: gateA, end: gateB },
+    { start: gateB, end: receiver }
+  ];
+  const lengths = segments.map((segment) =>
+    Math.hypot(segment.end.x - segment.start.x, segment.end.y - segment.start.y)
   );
+  const total = lengths.reduce((sum, length) => sum + length, 0);
+  let remaining = total * beamProgress;
 
-  if (beamProgress < 0.38) return;
-
-  beams.forEach((beam) => {
-    const position = receiverPositions[beam.route.value];
-    const exit = { x: prism.x + 82, y: prism.y };
-    const branchProgress = Math.max(0, Math.min(1, (beamProgress - 0.38) * 1.62));
-    drawBeamSegment(exit, pointOnSegment(exit, position, branchProgress), beam.color);
+  segments.forEach((segment, index) => {
+    if (remaining <= 0) return;
+    const visible = Math.min(1, remaining / lengths[index]);
+    drawBeamSegment(segment.start, pointOnSegment(segment.start, segment.end, visible));
+    remaining -= lengths[index];
   });
 }
 
@@ -183,67 +195,105 @@ function render() {
   drawGrid();
   drawBench();
   drawEmitter();
-  drawPrism();
-  drawReceiver(receiverPositions.upper, "GREEN", "#91b84a");
-  drawReceiver(receiverPositions.middle, "BLUE", "#6689aa");
-  drawReceiver(receiverPositions.lower, "RED", "#d96d68");
-  drawBeams();
+  drawGate(gateA, gateAAngle, gateALocked, "GATE A");
+  drawGate(gateB, gateBAngle, gateBLocked, "GATE B");
+  drawReceiver();
+  drawBeam();
 }
 
-function animate() {
+function normalizeAngle(angle) {
+  return ((Math.round(angle) % 360) + 360) % 360;
+}
+
+function updateStatus() {
+  const displayA = normalizeAngle(gateAAngle);
+  const displayB = normalizeAngle(gateBAngle);
+  gateAStatus.innerHTML = `GATE A <b>${displayA}°</b>`;
+  gateBStatus.innerHTML = `GATE B <b>${displayB}°</b>`;
+}
+
+function animate(time) {
+  const delta = (time - lastTime) / 1000;
+  lastTime = time;
   pulse += 0.08;
+
+  if (!gateALocked) gateAAngle = (gateAAngle + delta * 54) % 360;
+  if (!gateBLocked) gateBAngle = (gateBAngle - delta * 42 + 360) % 360;
   if (beamVisible && beamProgress < 1) {
-    beamProgress = Math.min(1, beamProgress + 0.012);
+    beamProgress = Math.min(1, beamProgress + delta * 0.38);
   }
+
+  updateStatus();
   render();
   requestAnimationFrame(animate);
 }
 
-function resetLab() {
-  redRoute.value = "upper";
-  greenRoute.value = "lower";
-  blueRoute.value = "upper";
+function toggleGate(button, gateLetter) {
+  if (completed) return;
+
+  if (gateLetter === "A") {
+    gateALocked = !gateALocked;
+    button.classList.toggle("locked", gateALocked);
+    button.querySelector("b").textContent = gateALocked ? "LOCKED" : "LOCK";
+  } else {
+    gateBLocked = !gateBLocked;
+    button.classList.toggle("locked", gateBLocked);
+    button.querySelector("b").textContent = gateBLocked ? "LOCKED" : "LOCK";
+  }
   beamVisible = false;
   beamProgress = 0;
-  completed = false;
-  successPanel.classList.remove("visible");
   hint.classList.remove("hidden");
   hint.querySelector("span:last-child").textContent =
-    "Match each spectrum to its correctly colored receiver.";
-  render();
+    "Lock both gates near the 0° open position.";
+}
+
+function aligned(angle) {
+  const normalized = normalizeAngle(angle);
+  return normalized <= 12 || normalized >= 348;
 }
 
 function fireBeam() {
   if (completed) return;
+
   beamVisible = true;
   beamProgress = 0;
   hint.classList.add("hidden");
+  const successful = gateALocked && gateBLocked && aligned(gateAAngle) && aligned(gateBAngle);
 
-  const matched = beams.every((beam) => beam.route.value === beam.target);
   window.setTimeout(() => {
-    if (matched) {
+    if (successful) {
       completed = true;
       successPanel.classList.add("visible");
     } else {
       hint.querySelector("span:last-child").textContent =
-        "A spectrum missed its matching receiver. Try GREEN up, BLUE middle, RED down.";
+        "Gate window blocked. Unlock and capture both at 0°.";
       hint.classList.remove("hidden");
     }
-  }, 2400);
+  }, 1800);
 }
 
-[redRoute, greenRoute, blueRoute].forEach((select) => {
-  select.addEventListener("change", () => {
-    beamVisible = false;
-    beamProgress = 0;
-    completed = false;
-    successPanel.classList.remove("visible");
-    hint.classList.remove("hidden");
+function resetLab() {
+  gateAAngle = 30;
+  gateBAngle = 210;
+  gateALocked = false;
+  gateBLocked = false;
+  beamVisible = false;
+  beamProgress = 0;
+  completed = false;
+  successPanel.classList.remove("visible");
+  [gateAButton, gateBButton].forEach((button) => {
+    button.classList.remove("locked");
+    button.querySelector("b").textContent = "LOCK";
   });
-});
+  hint.classList.remove("hidden");
+  hint.querySelector("span:last-child").textContent =
+    "Lock Gate A and Gate B in the open position.";
+}
 
-resetButton.addEventListener("click", resetLab);
+gateAButton.addEventListener("click", () => toggleGate(gateAButton, "A"));
+gateBButton.addEventListener("click", () => toggleGate(gateBButton, "B"));
 fireButton.addEventListener("click", fireBeam);
+resetButton.addEventListener("click", resetLab);
 nextButton.addEventListener("click", () => {
   nextButton.textContent = "UNLOCKED";
   nextButton.disabled = true;

@@ -610,7 +610,7 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .controls {
-    grid-template-columns: 1fr 58px;
+    grid-template-columns: 1fr 1fr;
   }
 
   .reset-button {
