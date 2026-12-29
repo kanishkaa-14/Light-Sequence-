@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prism Lab — Level 1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div>
+            <p>OPTICAL LABORATORY</p>
+            <h1>PRISM LAB</h1>
+          </div>
+        </div>
+        <div class="level-meta">
+          <span>LEVEL</span>
+          <strong>01</strong>
+        </div>
+      </header>
+
+      <section class="mission">
+        <div class="mission-copy">
+          <p class="eyebrow">PHASE 1 / FIRST REFLECTION</p>
+          <h2>Direct the light</h2>
+        </div>
+        <p class="objective">
+          Align the mirror to redirect the laser beam into the receiver.
+        </p>
+      </section>
+
+      <section class="lab-card" aria-label="Optical laboratory">
+        <canvas id="lab" width="1000" height="620"></canvas>
+        <div class="scan-line" aria-hidden="true"></div>
+
+        <div class="hint" id="hint">
+          <span class="hint-icon">i</span>
+          <span>Adjust the mirror angle, then fire the beam.</span>
+        </div>
+
+        <div class="success-panel" id="successPanel" aria-live="polite">
+          <div class="success-icon">✓</div>
+          <div>
+            <p>PHASE COMPLETE</p>
+            <h3>First reflection established</h3>
+          </div>
+          <button class="next-button" id="nextButton" type="button">CONTINUE</button>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Mirror controls">
+        <div class="angle-control">
+          <label for="angle">MIRROR ANGLE</label>
+          <div class="slider-row">
+            <span>−90°</span>
+            <input id="angle" type="range" min="-90" max="90" value="0" step="1" />
+            <span>90°</span>
+          </div>
+        </div>
+        <output id="angleValue" for="angle">0°</output>
+        <button class="reset-button" id="resetButton" type="button" aria-label="Reset mirror">RESET</button>
+        <button class="fire-button" id="fireButton" type="button">
+          <span class="fire-dot"></span>
+          FIRE BEAM
+        </button>
+      </section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>
