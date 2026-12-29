@@ -168,11 +168,11 @@ input {
   animation: scan 8s linear infinite;
 }
 
-.spectrum-strip {
+.match-strip {
   position: absolute;
   top: 18px;
   right: 18px;
-  width: 220px;
+  width: 238px;
   padding: 11px 12px;
   border: 1px solid rgba(156, 166, 153, 0.68);
   border-radius: 3px;
@@ -180,32 +180,43 @@ input {
   backdrop-filter: blur(8px);
 }
 
-.spectrum-strip p {
+.match-strip p {
   margin: 0 0 8px;
   color: var(--muted);
   font: 500 8px "DM Mono", monospace;
   letter-spacing: 0.12em;
 }
 
-.spectrum-list {
+.match-list {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.spectrum-list span {
+.match-list span {
   display: grid;
-  place-items: center;
-  min-width: 54px;
-  height: 34px;
+  grid-template-columns: 10px 1fr;
+  align-items: center;
+  gap: 5px;
+  min-width: 68px;
+  height: 32px;
+  padding: 0 6px;
   border-radius: 3px;
-  color: #fff;
+  color: #52605a;
+  background: #f8f9f5;
+  border: 1px solid var(--line);
   font: 500 8px "DM Mono", monospace;
 }
 
-.spectrum-list .red { background: #d96d68; }
-.spectrum-list .lime { background: #91b84a; }
-.spectrum-list .blue { background: #6689aa; }
+.match-list i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  font-style: normal;
+}
+.match-list .upper i { background: #91b84a; }
+.match-list .middle i { background: #6689aa; }
+.match-list .lower i { background: #d96d68; }
 
 @keyframes scan {
   to { transform: translateY(700%); }
