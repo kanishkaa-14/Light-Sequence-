@@ -230,7 +230,7 @@ window.PrismPhases[21] = (() => {
     if (traceResult.lockedCount === 2 && traceResult.coreSynced) {
       completed = true;
       shell.scheduleTimer(() => {
-        shell.showSuccess("Quantum chambers aligned", "PHASE 21 CLEARED");
+        shell.showSuccess("Quantum chambers aligned", "NEXT: PHASE 22");
       }, 320);
     } else if (!traceResult.coreSynced) {
       shell.setHint("Align M-A1 (+15°) and M-B1 (-15°) so both beams cross through the Chamber β core.");
@@ -406,7 +406,7 @@ window.PrismPhases[21] = (() => {
     eyebrow: "LEVEL 3 · PHASE 21 / QUANTUM ALIGNMENT",
     heading: "Align interconnected optical chambers",
     objective: "Route both quantum light sources through Chambers α, β, and γ so they cross at the central core and lock both receivers.",
-    nextPhase: null,
+    nextPhase: 22,
     mount(api) {
       shell = api;
       shell.statusOverlay.innerHTML = `

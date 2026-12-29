@@ -1489,6 +1489,30 @@ input[type="range"]::-moz-range-thumb {
   grid-template-columns: repeat(4, minmax(128px, 1fr)) 74px 144px;
 }
 
+.sync22-controls {
+  grid-template-columns: minmax(190px, 280px) minmax(190px, 280px) 74px 148px;
+}
+
+.sync-pip {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: left 90ms linear;
+}
+
+.sync-pip.cyan {
+  background: #3ea9ba;
+  box-shadow: 0 0 6px rgba(62, 169, 186, 0.7);
+}
+
+.sync-pip.violet {
+  background: #8b6fd9;
+  box-shadow: 0 0 6px rgba(139, 111, 217, 0.7);
+}
+
 .exit-strip {
   position: absolute;
   top: 18px;
@@ -1581,7 +1605,8 @@ input[type="range"]::-moz-range-thumb {
   .lock-controls,
   .obstacle-controls,
   .escape-controls,
-  .quantum-controls {
+  .quantum-controls,
+  .sync22-controls {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -1598,7 +1623,9 @@ input[type="range"]::-moz-range-thumb {
   .escape-controls .reset-button,
   .escape-controls .fire-button,
   .quantum-controls .reset-button,
-  .quantum-controls .fire-button {
+  .quantum-controls .fire-button,
+  .sync22-controls .reset-button,
+  .sync22-controls .fire-button {
     width: 100%;
   }
 
